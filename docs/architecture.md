@@ -161,3 +161,12 @@ The router considers task requirements, model capabilities, quality needs, provi
 Usage is recorded per task and attributed to the user profile that initiated it. Each profile has a configurable monthly target, warning threshold and maximum spend. The default policy warns at the target, pauses new billable cloud tasks at the maximum and requires explicit user authorisation to increase the limit or permit additional spending. Local work continues while cloud tasks are paused.
 
 See [AI Architecture and Cost Management](ai-architecture.md) for provider support, model routing, batching, caching, credentials, usage tracking and budget behaviour.
+
+## Course scope, explanatory additions and source conflicts
+
+Knowledge maintenance must stay within the scope established by university course materials. Slides, lectures, tutorials, assignments and other official course sources define the material to be covered. AI may make that material easier to understand by supplying missing intermediate steps, clarifying terminology, explaining reasoning and adding focused examples. These additions must directly support the covered content and remain clearly distinguishable from university supplied explanations.
+
+Routine knowledge maintenance must not automatically expand into adjacent theory, advanced variants, unrelated applications or separate prerequisite topic pages. Broader exploration belongs to the separately triggered research and enrichment workflow, not ordinary course synthesis.
+
+Conflicting source statements must be preserved with precise provenance and flagged for the user's manual resolution. The system must not silently decide which source is correct. The exception is an unambiguous explicit correction by the lecturer. In that case, the system may automatically update AI maintained knowledge to reflect the correction, while retaining the original statement, the correcting source location and a reversible change record. A different explanation or an apparent disagreement without explicit corrective intent remains an unresolved contradiction and must be flagged.
+
