@@ -111,30 +111,39 @@ Only interrupt the user for exceptional cases where automatic action could cause
 
 ## 5. Search and information navigation
 
-Search is a core feature, not just filename lookup.
+Search is a core feature, not just filename lookup. The initial search implementation is conventional local search. AI powered or conversational search is explicitly out of scope for this stage and may be considered later as part of a separate AI tutor or conversational learning feature.
 
-For a query such as GROUP BY, results may include:
+### Search scope and matching
 
-- A passage in a lecture slide PDF.
-- A timestamped explanation in a lecture recording.
-- A section in an Obsidian topic page.
-- A relevant homework exercise.
-- An external paper or website.
-- A generated interactive presentation.
+- Search is restricted to the currently selected course. Switching courses changes the search scope accordingly.
+- Do not include results from other courses in ordinary search.
+- Search covers indexed Obsidian knowledge pages, interactive presentations, lecture slides, recordings and transcripts, homework, solutions, tutorial material and external research.
+- All material types are included by default. The user can filter results by material type.
+- Support both exact keyword matching and flexible matching for word forms, pluralisation, normalised text and minor spelling mistakes. Exact matches receive higher relevance.
+- Rank primarily by relevance, using recency as a secondary factor when results are otherwise similarly relevant.
+- Search runs locally and does not require an AI model or cloud request.
 
-Each result should show course, source, source type, relevant excerpt, exact location and a direct open action.
+### Result layout
 
-Results must distinguish original university material, supplementary external sources, consolidated knowledge and AI generated learning content.
+Present results in two clearly separated sections.
+
+**Knowledge destinations appear first.** Show the relevant interactive presentation and the relevant Obsidian topic page, with direct navigation to the matching slide or topic section where supported. These are the consolidated learning destinations and should be more prominent than the original sources.
+
+**Original source matches appear below.** Show individual matching passages from lecture PDFs, recordings and transcripts, homework, tutorial material, personal solutions and external resources. Each match should include a useful excerpt, source name, material type and precise location, such as a PDF page, slide number, timestamp, exercise identifier or heading.
+
+Results must distinguish original university material, supplementary external sources, consolidated knowledge and generated learning content.
+
+### Navigation
 
 Open results as close as possible to the relevant location:
 
 - PDF at the matching page.
 - Recording at the matching timestamp.
 - Obsidian note at the relevant heading or passage where supported.
-- Presentation at the relevant slide or interactive component.
+- Interactive presentation at the relevant slide or component.
 - External resource at the relevant online or archived location.
 
-Search should support exact keyword matching and, eventually, semantic matches.
+Search should remain a focused retrieval tool. It returns matching knowledge destinations and source passages rather than synthesising an AI answer.
 
 ## 6. Processing
 
