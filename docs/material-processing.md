@@ -32,6 +32,28 @@ Every imported or acquired source follows the same high level workflow:
 
 The application should display a clear status for each stage. A source can be registered but not yet extracted, or extracted but still awaiting synthesis. These states must not be confused.
 
+## Duplicate detection and content overlap
+
+Duplicate handling must distinguish identical files from documents that contain overlapping or repeated information. A matching filename or similar wording is not sufficient reason to discard a source.
+
+### Exact file duplicates
+
+Calculate a cryptographic hash when a file is registered. If the hash matches an already registered file, treat it as an exact duplicate and skip extraction and downstream content processing because the file bytes are identical.
+
+Do not discard the new import event entirely. Retain its import metadata and associate the additional origin, location or course context with the existing source record as appropriate. Store the file itself only once. This preserves where the file was encountered without creating duplicate source content or repeating expensive processing.
+
+### Semantically overlapping documents
+
+Files that differ in wording, layout, format or presentation must still be inspected and processed. Compare their extracted information with existing source material and the canonical knowledge base.
+
+If a document expresses information already covered elsewhere, but adds no new facts, explanations, examples, qualifications or other meaningful detail, do not add redundant material to the knowledge pages. Retain the document as a source with its own provenance and make its relevant source locations discoverable.
+
+If a document contains both repeated and new information, integrate only the genuinely new or materially improved content. Preserve precise references to the new source locations. Do not duplicate information merely because it is phrased differently.
+
+Content comparison must consider meaning and context, not just matching text. Similar wording can express different assumptions or conclusions, while different wording can communicate the same information. Do not discard potentially meaningful differences, corrections, examples or qualifications as duplicates. When the distinction is uncertain, preserve the source and flag the uncertain relationship rather than silently losing information.
+
+The objective is to inspect every distinct source, retain its provenance and extract all relevant information, while keeping the canonical knowledge base free of redundant additions.
+
 ## PDF extraction: primary document pipeline
 
 PDF is the primary document format. It is used for lecture slides, homework sheets, handwritten solutions and many external papers. The extraction pipeline should distinguish digitally generated PDFs from scanned or image based PDFs.
