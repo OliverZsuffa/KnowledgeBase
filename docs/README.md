@@ -1,6 +1,7 @@
 # Documentation
 
-- [System Architecture](architecture.md): overall components, data flow and storage principles.
+- [System Architecture](architecture.md): overall components, application and backend structure, data flow and storage principles.
+- [Storage and Archiving](storage-and-archiving.md): active semester storage, permanent knowledge, semester archives, finalisation, verification and restoration.
 - [Orchestration Application](orchestration-app.md): interface, course management, file intake and user controls.
 - [Scheduling and Processing](scheduling-and-processing.md): material tracking, batching logic and study schedule integration.
 - [Material Processing](material-processing.md): extraction workflows for lecture PDFs, recordings, homework sheets and handwritten OneNote exports.
