@@ -62,6 +62,38 @@ Cite sources throughout the slides, not only on a final bibliography slide. Rele
 
 Slides should also link back to the relevant Obsidian topic pages. Source references should be as precise as possible, including page, section, slide or timestamp.
 
+A presentation must not depend on its original source files to explain the topic or run its interactions. References to local source files are supplementary. When a presentation is exported for another person, local file paths and links into the author's private vault must not be exposed as if they were accessible to the recipient.
+
+## Standalone export and sharing
+
+Every presentation should be exportable independently of the desktop application. The recipient must be able to open and use the exported presentation without installing KnowledgeBase, Obsidian, a local backend or any other special software. A standard modern web browser is sufficient.
+
+The preferred export is a portable web package containing all files required for the presentation to run:
+
+- HTML entry point and presentation content
+- JavaScript and CSS
+- Reusable interactive component code
+- Images, diagrams, fonts and other required assets
+- Any small data files needed by the interactions
+- A concise readme with opening instructions, if needed
+
+The package should be shareable as a folder or ZIP file. It should ideally work offline after download, without requiring a server or external service. If a browser security restriction means a particular feature cannot work directly from a local file, the export should provide a simple static hosting option and explain it clearly. Do not make a cloud account or the KnowledgeBase application mandatory.
+
+The same export should be suitable for publication through ordinary static web hosting. The application should be able to generate a shareable package for a single presentation without exposing the entire knowledge base.
+
+Export requirements:
+
+- Preserve all interactive features and responsive presentation layout.
+- Include all assets needed for offline use whenever licensing permits.
+- Keep source citations and original online links.
+- Clearly identify references that require the author's archive or are not available to the recipient.
+- Replace private local paths and Obsidian vault links with safe, meaningful alternatives or omit them from the shared version.
+- Never include API keys, credentials, private database content or unrelated personal data.
+- Respect copyright and licence restrictions. Do not bundle third party material unless redistribution is permitted.
+- Make the exported package independent of the installed versions of the desktop application and its local database.
+
+The authoring project and exported package are separate. Updating a presentation in KnowledgeBase should allow a new export to be generated, without requiring recipients to install or update the application.
+
 ## Access
 
-Presentations should run locally in a standard browser and link back to the relevant Obsidian notes and original sources.
+During normal use, presentations should run locally in a standard browser and link back to the relevant Obsidian notes and original sources. Shared exports must remain independently usable without those local integrations.
