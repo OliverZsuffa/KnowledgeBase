@@ -24,11 +24,11 @@ The structure should fit the topic rather than force every subject into an ident
 
 ## Consolidation
 
-When new material arrives, the system identifies existing related topic pages. It should propose additions, corrections or links instead of creating duplicate explanations.
+When new material arrives, the system identifies existing related topic pages and updates them automatically. The normal workflow must not require the user to approve routine additions, clarifications, source links, examples or topic relationships.
 
-Existing user edits must be preserved. Significant changes should have a history or changelog.
+Existing user edits must be preserved. The system should distinguish AI maintained content from user authored content and protect manually edited passages from automatic replacement. Significant changes should be recorded in a history or changelog so they can be inspected or reversed.
 
-If sources disagree, the system should flag the discrepancy and show the relevant sources rather than silently choosing one explanation.
+If sources disagree, the system should preserve the conflicting evidence, identify the disagreement and represent the uncertainty in the knowledge page. It should not silently choose one explanation or block all other useful updates while waiting for approval.
 
 ## External research as normal material
 
@@ -55,11 +55,23 @@ Links should work from both Obsidian notes and browser presentations. Obsidian n
 
 A reader should be able to move from a claim to its source without searching manually. Generated explanations must not be presented as statements made by a lecturer or author.
 
-## Review
+## Autonomous maintenance and exceptions
 
-New research, generated explanations and proposed changes should be presented for a simple user decision: keep or discard. The user should be able to inspect what would be added and where before accepting it.
+The system should maintain the knowledge base automatically. Routine processing, topic classification, page creation, additions, clarifications, source linking and updates to AI maintained content should happen without asking the user to approve each change.
 
-Discarding a proposal must leave existing knowledge unchanged. Keeping it integrates the accepted material into the appropriate topic pages and indexes it as a normal source. Do not silently rewrite existing user content.
+The system must keep a change history that records what changed, when, why, which source supports the change and which AI or processing version made it. Changes should be reversible. The user can inspect recent changes when useful, but should not be required to review them as part of the normal workflow.
+
+User authored content is protected. The system should identify manually written or manually edited passages and avoid overwriting them. It may add sourced information in a separate AI maintained section or suggest a clearly separated addition without requiring routine approval.
+
+Interrupt the automatic workflow only when proceeding could cause meaningful damage or produce a misleading result. Examples include:
+- An ambiguous match where two existing topics or courses could be merged incorrectly.
+- A proposed destructive action, such as deleting a topic page or removing substantial content.
+- A change that would overwrite or restructure user authored material.
+- A high impact contradiction that cannot be represented safely as an unresolved discrepancy.
+
+When uncertain, preserve the available information, record the uncertainty and continue with safe parts of the task. Do not ask the user to resolve every minor ambiguity. Ordinary source disagreements should be documented with both sources and an uncertainty note, not turned into mandatory approval requests.
+
+The user should be able to correct the system naturally, for example by editing a page, correcting a topic assignment or giving an instruction. The system should learn from that correction and avoid repeating the same mistake.
 
 ## Organisation and cross course connections
 
@@ -72,7 +84,7 @@ Cross course connections should:
 - Use stable topic identifiers rather than relying only on page titles or file paths.
 - Be stored as explicit relationships in the backend and represented as navigable links in Obsidian.
 - Optionally include a short explanation of why the topics are related.
-- Be proposed when useful, then accepted or rejected by the user. Accepted links should be reusable and should not need to be rediscovered on every visit.
+- Be created automatically when the relationship is sufficiently clear. Ambiguous or potentially misleading links should be recorded as uncertain or held for occasional review, rather than prompting for approval on every connection.
 - Never cause content, sources or user edits to be copied or synchronised between courses.
 - Remain valid if a topic page is moved or renamed.
 
@@ -101,7 +113,7 @@ A source section can relate to more than one topic, and a topic can draw on many
 
 When new material arrives, the system should identify candidate topic relationships using course metadata, headings, full text search and local similarity methods. AI should be used selectively for ambiguous or high value classification decisions. Accepted relationships should be stored and reused rather than rediscovered on every query.
 
-The topic index is not a second copy of the source content. It is a set of references and metadata connecting source sections to topics. Canonical topic pages remain separately maintained explanations that synthesise referenced sources through the review process.
+The topic index is not a second copy of the source content. It is a set of references and metadata connecting source sections to topics. Canonical topic pages remain separately maintained explanations that synthesise referenced sources through automatic maintenance, with change history and protection for user edits.
 
 This source first, topic indexed design preserves traceability while making topic based retrieval efficient. It also allows extraction methods and topic pages to change independently.
 
@@ -125,7 +137,7 @@ When substantial material about B trees arrives, such as a dedicated lecture:
 3. Connect the earlier mention to the new topic page, so the original context remains discoverable.
 4. Update the topic index to reflect the new relationship.
 
-When later material arrives, such as tutorial slides, exercises, worked solutions or another lecture, identify the relevant existing topic and propose additions to that page rather than creating duplicate topic pages. Small details should be incorporated into the appropriate existing explanation or subsection, with their own source references.
+When later material arrives, such as tutorial slides, exercises, worked solutions or another lecture, identify the relevant existing topic and propose additions to that page rather than creating duplicate topic pages. Small details should be incorporated automatically into the appropriate existing explanation or subsection, with their own source references.
 
 This process continues throughout the semester. Topic pages are living documents that become more complete as new sources arrive. They should be expanded, refined and corrected incrementally, not recreated from scratch after every lecture.
 
@@ -141,4 +153,4 @@ A brief mention must retain the context in which it was made. When a full topic 
 
 Every added or revised explanation must retain its own source references. If new material adds detail, contradicts an earlier explanation or changes the understanding of a topic, the system should make that change explicit. It must not silently erase the earlier source or conceal a disagreement.
 
-Incremental updates follow the established review and edit protection rules. Existing user authored material must never be overwritten silently. Accepted content becomes part of the maintained topic page, while discarded proposals leave the existing page unchanged.
+Incremental updates happen automatically. Existing user authored material must never be overwritten. AI maintained content can be revised as new evidence arrives, with a history of changes and the ability to reverse them. The system should continue with safe updates even when one part of a source is ambiguous.
