@@ -4,23 +4,39 @@
 
 Presentations provide a visual learning interface on top of the knowledge base. They are intended for studying and understanding material, not simply reproducing lecture slides.
 
-They should contain the relevant information while keeping each screen readable.
+By default, presentations should be comprehensive and pedagogically rich. They should cover the relevant material in depth while keeping each screen readable. Do not optimise for the fewest slides at the expense of useful explanations, examples or practice.
 
 ## Content
 
 Depending on the topic, a presentation may include:
 
-- Concept explanations and definitions
+- Concept explanations, definitions and terminology
 - Diagrams and process visualisations
-- Formulas and derivations
-- Comparisons and structured summaries
-- Worked examples
-- Exercises and solutions
-- Links to external videos or resources
-- References to original lecture slides, pages and timestamps
+- Formulas, derivations and worked examples
+- Comparisons, edge cases and common misconceptions
+- Interactive models and simulations
+- Step by step algorithm demonstrations
+- Exercises, quizzes and solutions
+- Links to external videos, papers and other resources
+- References to original lecture slides, pages and recording timestamps
 - Links to the corresponding knowledge base pages
 
-The presentation should distinguish course material from supplementary explanations or external research.
+The presentation should distinguish university material, external research and AI generated explanations.
+
+## Interactive by default
+
+Interactive elements should be included proactively whenever they materially improve understanding. They are not an optional decoration or an advanced extra. The system should look for opportunities to let the learner manipulate an example, change inputs, step through an algorithm, inspect intermediate states and receive feedback.
+
+Examples include:
+
+- **B trees:** interactive search, insertion and deletion. Show node contents, traversal, splitting, merging, borrowing and tree restructuring step by step.
+- **Spanning tree algorithms:** let the learner step through an algorithm such as DFS or Prim's algorithm on a graph, observe selected edges, visited vertices and the resulting spanning tree.
+- **SQL:** editable queries or structured exercises with result feedback.
+- **Other algorithms:** interactive state, step controls and visual explanations of why each operation happens.
+
+These examples should be included in the initial product capability, not postponed as a distant optional feature.
+
+Not every slide needs an interaction. Choose interactions based on learning value and topic suitability. Provide a clear explanation alongside the interactive model so it remains useful without interaction.
 
 ## Generation
 
@@ -28,25 +44,23 @@ Presentations are generated from structured content derived from the knowledge b
 
 A renderer then turns that representation into browser based slides. Reveal.js is the current proposed presentation framework.
 
-This separation allows content and presentation design to evolve independently.
+Interactive components should use reusable, testable implementations with structured data and behaviour specifications. A presentation should be reproducible from its content, component versions and configuration.
 
 ## Updating
 
-When a topic changes, only the affected presentation content should need to be regenerated. Generated presentations are outputs and must be reproducible from the underlying knowledge and presentation specification.
-
-## Interaction
-
-Where useful, presentations can include interactive diagrams, expandable explanations, step by step derivations and exercises with solutions. Interactions should support learning rather than add decoration.
-
-The user should be able to request new interactive elements for an existing topic. Examples include a B tree visualisation that supports insertion, deletion and search, or an interactive SQL query exercise. These should be functional learning tools with meaningful state changes and feedback, not merely animated illustrations.
-
-Interactive elements should be reusable components where practical. Their content and behaviour should be described in a structured specification and rendered by the presentation system. They should be testable, reproducible and linked to the topic they teach.
+When a topic changes, only affected presentation content should need to be regenerated. Generated presentations are outputs and must be reproducible from the underlying knowledge and presentation specification.
 
 ## Practice material
 
-The system should generate mock exercises on request. The user may specify a topic, difficulty or exercise format, or let the system choose suitable practice based on the course material. Exercises should include solutions and explanations, ideally revealed only when requested.
+The system should generate mock exercises on request and include suitable practice by default where it supports the learning goals. Exercises should have solutions and explanations, ideally revealed only when requested.
 
 Generated exercises must be labelled as practice material and kept distinct from official assignments and tutorial sheets. Where an exercise is based on a particular course concept, retain links to the relevant knowledge page and original sources.
+
+## Sources and navigation
+
+Cite sources throughout the slides, not only on a final bibliography slide. Relevant explanations, diagrams, claims and exercises should link to the original source or supporting resource. Links should open the local archived copy when available and retain a link to the original online source.
+
+Slides should also link back to the relevant Obsidian topic pages. Source references should be as precise as possible, including page, section, slide or timestamp.
 
 ## Access
 
