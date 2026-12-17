@@ -174,6 +174,18 @@ Videos should be registered as linked sources. Extract transcripts or captions w
 
 External sources must be labelled as supplementary research. Preserve the difference between the original source, extracted content and AI generated synthesis.
 
+### Research evaluation and integration
+
+External research is a user initiated workflow for a specified topic or question. Its purpose is to improve existing course knowledge pages and relevant interactive presentations. It is not intended to create a separate resource library or to produce standalone supplementary learning materials. Do not automatically generate extra exercises, standalone presentations or other separate resources as part of research enrichment.
+
+The research process should assess both credibility and relevance before using a source. Prioritise official university material and academic publications. Also consider reputable textbooks, established educational institutions, authoritative technical documentation and high quality educational videos or articles. Evaluate author expertise, publisher or institution, publication date, supporting evidence and citations, technical accuracy, relevance to the requested topic and whether the source is primary or secondary. Search ranking and popularity are not reliable quality signals. Prefer primary sources for consequential factual or technical claims where practical.
+
+Use multiple independent sources to corroborate consequential claims when practical. Do not require artificial corroboration for every narrow technical fact when one authoritative source is sufficient. Distinguish differences in terminology, assumptions, scope or version from genuine contradictions. When credible sources genuinely disagree, preserve both positions with exact references, explain the disagreement and represent the uncertainty. Do not silently choose a preferred claim or imply consensus without evidence.
+
+Research may extend beyond the material explicitly covered in lectures when doing so helps explain the existing topic. Keep additions focused and proportionate, such as clearer explanations, alternative examples, relevant technical detail or useful background. Exclude tangential theory, unrelated applications and advanced material that does not materially improve understanding. Clearly label all such additions as supplementary, preserving the boundary between official course content and researched explanations.
+
+Integrate only findings that add meaningful value and are not already adequately covered. Update the relevant existing topic pages and affected presentation sections, rather than creating duplicate topic pages or separate resources. Retain the source identity, original URL, author or organisation, publication date and access date when available, local archived copy where permitted, and precise page, section, paragraph or timestamp references. Protect user authored content and record every change with its supporting sources so it can be inspected and rolled back.
+
 ## Quality and failure handling
 
 - Keep original university files and acquired source copies unchanged.
