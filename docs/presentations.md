@@ -21,7 +21,7 @@ Depending on the topic, a presentation may include:
 - References to original lecture slides, pages and recording timestamps
 - Links to the corresponding knowledge base pages
 
-The presentation should distinguish university material, external research and AI generated explanations.
+The presentation should distinguish university material, external research and AI generated explanations. Supplementary research may add relevant depth beyond the lecture, but it must remain focused on the topic and visibly labelled as supplementary rather than official course content. Research enrichment updates the existing topic presentation where useful. It does not automatically create standalone supplementary presentations, extra exercises or separate learning resources.
 
 ## Interactive by default
 
@@ -48,7 +48,7 @@ Interactive components should use reusable, testable implementations with struct
 
 ## Updating
 
-When a topic changes, the system should automatically identify affected presentation content and update it where the change is relevant. Only affected parts should need to be regenerated. Generated presentations are outputs and must be reproducible from the underlying knowledge and presentation specification. Record the update in the change history. Do not interrupt the user for routine presentation refreshes.
+When a topic changes, the system should automatically identify affected presentation content and update it where the change is relevant. This includes relevant additions from deliberately requested external research. Only affected parts should need to be regenerated. Preserve the distinction between official course material, supplementary research and AI generated explanations in the updated slides. Do not add unrelated advanced material or duplicate content already explained adequately. Generated presentations are outputs and must be reproducible from the underlying knowledge and presentation specification. Record the update in the change history. Do not interrupt the user for routine presentation refreshes.
 
 ## Practice material
 
