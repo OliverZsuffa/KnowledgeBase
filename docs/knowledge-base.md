@@ -18,7 +18,7 @@ A topic page may contain:
 - Diagrams and relevant visualisations
 - Connections to other topics and courses
 - Open questions or conflicting explanations
-- References to original materials
+- References to original materials and external sources
 
 The structure should fit the topic rather than force every subject into an identical template.
 
@@ -26,29 +26,40 @@ The structure should fit the topic rather than force every subject into an ident
 
 When new material arrives, the system identifies existing related topic pages. It should propose additions, corrections or links instead of creating duplicate explanations.
 
-Existing user edits must be preserved. AI generated changes should be reviewable, and significant changes should have a history or changelog.
+Existing user edits must be preserved. Significant changes should have a history or changelog.
 
 If sources disagree, the system should flag the discrepancy and show the relevant sources rather than silently choosing one explanation.
 
-## Supplementary research and generated knowledge
+## External research as normal material
 
-The knowledge base is not limited to material supplied by the university. The user can request additional research on a topic, for example asking for a clearer explanation of B trees or useful videos demonstrating tree operations.
+The user can ask the system to expand a topic, for example by finding more information about B trees, useful explanatory videos, papers or authoritative websites.
 
-The system should search for relevant external resources, assess their usefulness and present them for selection. It may extract and synthesise useful explanations into the appropriate topic page, but must retain the original resource link, identify the content as supplementary and distinguish it from university material. Videos should normally be linked with useful timestamps or descriptions rather than copied into the knowledge base.
+The research workflow should:
 
-AI generated explanations, examples and exercises should also be identifiable as generated content. Proposed changes should be reviewable, and existing user edits must be preserved.
+1. Search for relevant resources and assess their relevance and credibility.
+2. Prefer sources that can be downloaded or archived locally, such as papers and documents. For websites, save a usable copy or extracted source content where technically and legally permitted.
+3. Register each acquired resource as a source in the same catalogue used for lecture slides and other course materials.
+4. Extract, structure, index and connect it to existing topics using the normal material pipeline.
+5. Preserve the original URL, title, author or organisation, publication date when available, access date and local file when acquired.
+6. Retain precise page, section, timestamp or other location references wherever possible.
 
-## Source tracking
+A source that cannot be downloaded should still be usable as a linked source, with its accessible content indexed when permitted. Do not bypass paywalls, access controls or copyright restrictions.
 
-Every source receives a stable identifier. References should point to the most precise available location:
+External material must be labelled as supplementary, not university supplied. Videos should normally be linked with useful timestamps and descriptions rather than copied.
 
-- PDF page
-- PowerPoint slide
-- Recording timestamp
-- Document section or page
-- Assignment question or exercise number
+## Provenance and links
 
-A reader should be able to navigate from a knowledge claim to the original material.
+Every source receives a stable identifier. Every sourced explanation should link to the original source and, where possible, the exact location within it.
+
+Links should work from both Obsidian notes and browser presentations. Obsidian notes should use normal Markdown links or other portable link conventions where possible. Slides should provide clickable source links, ideally to a local archived copy and the original online URL.
+
+A reader should be able to move from a claim to its source without searching manually. Generated explanations must not be presented as statements made by a lecturer or author.
+
+## Review
+
+New research, generated explanations and proposed changes should be presented for a simple user decision: keep or discard. The user should be able to inspect what would be added and where before accepting it.
+
+Discarding a proposal must leave existing knowledge unchanged. Keeping it integrates the accepted material into the appropriate topic pages and indexes it as a normal source. Do not silently rewrite existing user content.
 
 ## Organisation
 
