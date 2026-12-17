@@ -10,6 +10,7 @@ It consists of four cooperating parts:
 2. **Processing pipeline:** extracts content, identifies relevant topics and coordinates AI tasks.
 3. **Knowledge base:** stores consolidated topic explanations and source references.
 4. **Learning interfaces:** Obsidian for notes and a browser for interactive presentations.
+5. **Learning content enrichment:** external resource discovery, supplementary research, interactive learning components and generated practice exercises.
 
 ## Data flow
 
@@ -32,6 +33,12 @@ AI synthesis and proposed updates
 Knowledge base review and update
       |
       v
+Supplementary research and generated learning content
+      |
+      v
+Knowledge base and presentation updates
+      |
+      v
 Presentation generation
       |
       v
@@ -50,7 +57,7 @@ Routine tasks should run locally where practical:
 - Metadata management and search
 - Presentation rendering
 
-Cloud AI should be reserved for tasks that benefit from language model reasoning, such as consolidating explanations, resolving topic relationships and planning learning content.
+Cloud AI should be reserved for tasks that benefit from language model reasoning, such as consolidating explanations, resolving topic relationships, researching supplementary material and generating exercises or interactive component specifications. External research must retain source links and be clearly distinguished from university material.
 
 ## Storage principles
 
