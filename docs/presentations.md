@@ -52,9 +52,11 @@ When a topic changes, the system should automatically identify affected presenta
 
 ## Practice material
 
-The system should generate mock exercises on request and include suitable practice by default where it supports the learning goals. Exercises should have solutions and explanations, ideally revealed only when requested.
+Exercise generation is user initiated only. The system must not automatically generate exercises when new material arrives. When requested, it should use existing assignments, tutorial exercises and past exams to learn the course's question style and assessment expectations, while using lecture slides and consolidated course knowledge to determine the concepts and methods that may be tested. Generated questions should resemble actual course exercises without copying them and must stay within the material covered so far, unless the user explicitly requests otherwise.
 
-Generated exercises must be labelled as practice material and kept distinct from official assignments and tutorial sheets. Where an exercise is based on a particular course concept, retain links to the relevant knowledge page and original sources.
+Every generated exercise set and mock exam must have a separate question file and solution file. Store both in a dedicated `Exercises` folder organised by semester, course and, where useful, topic or assessment type. Keep this folder separate from canonical Obsidian topic notes. Users must be able to edit generated files, and manual edits must be protected from automatic replacement or regeneration.
+
+See [Exercises and Assessments](exercises-and-assessments.md) for the full requirements.
 
 ## Sources and navigation
 
