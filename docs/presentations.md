@@ -48,7 +48,7 @@ Interactive components should use reusable, testable implementations with struct
 
 ## Updating
 
-When a topic changes, only affected presentation content should need to be regenerated. Generated presentations are outputs and must be reproducible from the underlying knowledge and presentation specification.
+When a topic changes, the system should automatically identify affected presentation content and update it where the change is relevant. Only affected parts should need to be regenerated. Generated presentations are outputs and must be reproducible from the underlying knowledge and presentation specification. Record the update in the change history. Do not interrupt the user for routine presentation refreshes.
 
 ## Practice material
 
