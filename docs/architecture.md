@@ -6,13 +6,21 @@ KnowledgeBase is a local first application that connects existing tools and turn
 
 It consists of five cooperating parts:
 
-1. **Orchestration application:** manages courses, imports, processing jobs and configuration.
-2. **Processing pipeline:** extracts content, identifies relevant topics and coordinates AI tasks.
+1. **Desktop application:** manages courses, imports, processing jobs, storage and configuration.
+2. **Processing backend:** extracts content, identifies relevant topics and coordinates AI tasks.
 3. **Knowledge base:** stores consolidated topic explanations and source references, primarily as Obsidian compatible Markdown.
 4. **Learning interfaces:** existing applications for source files and Obsidian, plus a browser for interactive presentations.
 5. **Content enrichment:** external research, supplementary sources, interactive learning components and generated practice exercises.
 
 The application should connect and organise existing tools rather than recreate their core functionality. The exact integration methods remain an implementation decision.
+
+## Application and backend structure
+
+The initial implementation should run as one desktop application. The user should not need to install, configure or operate a separate local server.
+
+Internally, the processing backend must remain separate from the desktop interface through clear module boundaries and APIs. Importing, extraction, transcription, research, AI orchestration, indexing, review and presentation generation should not depend on the desktop UI. This keeps the backend testable and allows the interface to be replaced or a separate worker service to be introduced later.
+
+Initially, processing jobs can run while the application is open. If jobs must continue after the interface closes, a later implementation can add a background worker or Windows service without redesigning the processing pipeline.
 
 ## Data flow
 
@@ -20,7 +28,7 @@ The application should connect and organise existing tools rather than recreate 
 University material or requested external research
       |
       v
-Source acquisition and original archive
+Source registration and active storage
       |
       v
 Local extraction and metadata
@@ -39,6 +47,9 @@ Knowledge base and presentation updates
       |
       v
 Obsidian, existing source applications and browser slides
+      |
+      v
+Semester finalisation and verified archival
 ```
 
 The orchestration application coordinates this flow. Individual stages should be replaceable without redesigning the entire system.
@@ -57,18 +68,29 @@ Cloud AI should be reserved for tasks that benefit from language model reasoning
 
 ## Storage principles
 
-- Original university materials and acquired external sources are preserved.
-- Extracted text and transcripts are derived data.
-- Knowledge pages are editable Markdown files.
-- SQLite stores application metadata, source records, relationships, job state and cost records.
-- Generated presentations are rebuildable outputs.
-- Every factual claim should retain references to the most precise available source location.
-- External sources and AI generated content must be distinguishable from official course material.
+Storage is organised around the lifecycle of a semester, with a deliberate separation between permanent knowledge and the large source material from which it was derived.
+
+- **Active semester data:** original files, recordings, full transcripts, extraction outputs and temporary processing data are stored locally for fast access while the semester is active.
+- **Permanent knowledge library:** compact, useful results remain on the laptop, including interactive presentations and their required assets, Obsidian topic pages, exercises, essential diagrams, source metadata, stable source identifiers and precise provenance.
+- **Semester archives:** large original files and bulky derived data are moved to an external drive, OneDrive or another configured archive location after semester finalisation and verification.
+- **Disposable processing data:** caches, temporary files and reproducible intermediate outputs may be deleted when no longer needed.
+
+The permanent knowledge library must remain usable without any semester archive connected. Presentations must contain the explanations, diagrams, exercises and interactive assets needed to work independently. Source links are supplementary. If an original source is archived offline, the application should explain that it must be restored or the archive connected to open it.
+
+SQLite stores application metadata, source records, relationships, job state and cost records. The live database should remain on local storage rather than inside a synchronised OneDrive folder. Markdown knowledge pages remain portable and editable in Obsidian. Original sources and bulky data are kept separate from permanent learning resources.
+
+Every source receives a stable identifier. References must resolve through the source catalogue rather than depending on hard coded absolute file paths. Moving a source into an archive must not break its references in notes or presentations.
+
+Archiving must be non destructive until the destination copy has been verified. The system should create a manifest, verify file integrity using hashes and only then remove the local copies selected for archival. It must support restoring an individual source as well as an entire semester.
+
+See [Storage and Archiving](storage-and-archiving.md) for the lifecycle and detailed requirements.
 
 ## Reliability
 
 Processing should be resumable. Each stage records its status and errors so a failed job does not require restarting the entire pipeline. Reprocessing should be safe and should not create duplicate sources or notes.
 
+Archive operations must also be resumable and safe to retry. An interrupted or failed copy must never cause the only remaining copy of a source to be deleted.
+
 ## Open decisions
 
-The exact integrations with Obsidian and existing file viewers, source acquisition methods, data schemas and deployment details will be decided during implementation.
+The exact integrations with Obsidian and existing file viewers, source acquisition methods, data schemas, archive formats and deployment details will be decided during implementation.
