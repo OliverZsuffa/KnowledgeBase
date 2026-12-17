@@ -6,6 +6,6 @@
 - [Scheduling and Processing](scheduling-and-processing.md): material tracking, batching logic and study schedule integration.
 - [Material Processing](material-processing.md): extraction workflows for lecture PDFs, recordings, homework sheets and handwritten OneNote exports.
 - [Knowledge Base](knowledge-base.md): canonical topic pages, Obsidian integration and source tracking.
-- [Interactive Presentations](presentations.md): generated learning slides and interaction model.
+- [Interactive Presentations](presentations.md): generated learning slides and interaction model.\n- [Exercises and Assessments](exercises-and-assessments.md): user initiated exercise generation, course grounded mock exams, separate solutions and protected files.
 
 These documents describe the intended system. Technical choices that are not yet settled are treated as proposals, not implementation requirements.
