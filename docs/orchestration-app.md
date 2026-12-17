@@ -182,3 +182,14 @@ Prioritise:
 7. Inspect processing and configure the application.
 
 The application itself should remain small and focused while the underlying knowledge system becomes capable.
+
+
+### AI provider and spending settings
+
+Users can connect their own accounts with supported AI providers by entering API keys. The provider integration must be extensible and should initially target OpenAI, Anthropic, Google Gemini and OpenRouter. Credentials are stored securely using operating system credential storage where available. The application must make clear which provider account is used and that API usage is billed by that provider.
+
+Automatic model selection is the default. Users may set provider preferences, exclude models or override the model for a particular task. The router should select a model based on task capability, quality requirements, availability and cost.
+
+Spending preferences are configured per user profile. The initial suggested defaults are a €10 monthly target and a €15 monthly maximum, both adjustable. The hybrid policy warns at the target and pauses new billable cloud tasks at the maximum. The user must explicitly authorise additional spending or raise the limit before billable processing resumes. Local processing and search continue while cloud tasks are paused.
+
+Detailed usage belongs in Settings and processing job details, not on the Home screen. See [AI Architecture and Cost Management](ai-architecture.md).
