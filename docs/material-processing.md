@@ -212,3 +212,23 @@ Recommended implementation order:
 - Keep processing time and API cost visible at the job level.
 - Preserve enough information to regenerate derived content when extraction methods improve.
 - Treat uncertain recognition as uncertainty, not as fact.
+
+
+## Source first storage and topic indexing
+
+The original source structure is the authoritative record of where information came from. Extracted content must remain organised by its source, retaining document identity, page or slide, timestamp, structural location and extraction metadata.
+
+A separate topic index connects extracted content to the concepts it discusses. This index is a navigational and retrieval layer, not a replacement for the source record.
+
+The two layers serve different purposes:
+
+- **Source layer:** preserves the original organisation of each document or recording and provides reliable provenance.
+- **Topic layer:** records which source sections are relevant to which course topics, enabling topic focused search, synthesis and navigation.
+
+A source section may be associated with multiple topics, and a topic may reference sections from many sources. These associations should retain the exact source locations and may include a relevance explanation or confidence value.
+
+Topic associations should be updated when new material is imported or when topic structure changes. Use metadata, headings, full text search and local similarity methods to find candidate topics. Use AI selectively when classification is ambiguous or when a decision has meaningful downstream impact.
+
+Do not move, rewrite or duplicate original extracted source content into topic pages merely to create these relationships. Canonical topic pages are separately maintained knowledge documents, built from referenced source material through the review workflow.
+
+This separation allows source extraction to be repeated or improved without losing topic relationships, and allows topic pages to evolve without changing the source record.
