@@ -99,11 +99,15 @@ Interactive elements should be included by default whenever they materially impr
 
 The user can request mock exercises, quizzes or exam style practice. Generated exercises should include solutions and explanations, ideally revealed only when requested. They must be distinguishable from official assignments and tutorial sheets.
 
-### Review and integration
+### Automatic integration and change history
 
-Before changing the knowledge base or an existing presentation, show the proposed additions and where they will go. The user should be able to inspect the result and choose **Keep** or **Discard**.
+Knowledge maintenance should be automatic by default. Once material has been processed, the system identifies relevant topics, creates or updates topic pages, adds source references and updates affected learning resources without asking the user to approve each routine change.
 
-Keep integrates the accepted content into the relevant knowledge pages, source index and presentations. Discard leaves existing content unchanged. Never silently overwrite personal edits or replace existing material.
+The user should not have to spend time reviewing a queue of ordinary additions. Instead, the application records a concise change history that can be inspected when useful. Each entry should identify the affected topic, what changed, why it changed, the supporting source and whether the change can be reversed.
+
+Protect user authored content. The system may update its own generated explanations, but must not silently overwrite passages the user has written or manually edited.
+
+Only interrupt the user for exceptional cases where automatic action could cause meaningful damage, such as deleting substantial content, merging ambiguous topics, or overwriting personal writing. For ordinary uncertainty, preserve the evidence, mark the uncertainty and continue with safe parts of the task.
 
 ## 5. Search and information navigation
 
@@ -173,7 +177,7 @@ Prioritise:
 2. Browse courses and open original materials, Obsidian knowledge and presentations using existing applications.
 3. Search concepts and navigate to exact source locations.
 4. Research and acquire external sources through the normal material pipeline.
-5. Review proposed knowledge additions with Keep or Discard.
+5. Automatically maintain knowledge pages and provide a change history with rare exception handling.
 6. Generate rich interactive presentations and practice exercises.
 7. Inspect processing and configure the application.
 
