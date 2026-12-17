@@ -83,3 +83,24 @@ Obsidian is the main interface for reading, searching, navigating and manually e
 ## Separation of data
 
 Original files, extracted text, transcripts and canonical topic pages are separate. Updating a topic page must never modify the original source.
+
+
+## Source catalogue and topic index
+
+The knowledge system uses two complementary organisational layers.
+
+### Source catalogue
+
+The source catalogue preserves material in the structure in which it was originally supplied or acquired. Extracted content remains attached to its source, including its page, slide, timestamp, exercise identifier or other precise location. This is the authoritative provenance layer.
+
+### Topic index
+
+A separate topic index connects relevant source sections to canonical topic pages. It supports topic focused navigation, retrieval and consolidation without changing the underlying source structure.
+
+A source section can relate to more than one topic, and a topic can draw on many source sections. Each relationship should use stable identifiers and retain the precise source location. It may also record why the section is relevant and how confident the classification is.
+
+When new material arrives, the system should identify candidate topic relationships using course metadata, headings, full text search and local similarity methods. AI should be used selectively for ambiguous or high value classification decisions. Accepted relationships should be stored and reused rather than rediscovered on every query.
+
+The topic index is not a second copy of the source content. It is a set of references and metadata connecting source sections to topics. Canonical topic pages remain separately maintained explanations that synthesise referenced sources through the review process.
+
+This source first, topic indexed design preserves traceability while making topic based retrieval efficient. It also allows extraction methods and topic pages to change independently.
