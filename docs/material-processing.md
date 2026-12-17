@@ -65,6 +65,18 @@ The implementation should benchmark representative university documents before s
 
 OCR output is a recognition result, not an unquestionable source of truth. Mark low confidence or uncertain passages and keep the original page image available for verification.
 
+### Extraction fallback and paid AI safeguard
+
+Extraction should be resilient without creating unexpected API costs. If the intended extraction method fails or produces unusable results, the system should attempt configured free or local alternatives where appropriate. For PDFs, these may include OCR engines, rendering affected pages and analysing the rendered images with locally available tools.
+
+Paid AI visual or document analysis is an optional final fallback, not an automatic consequence of extraction failure. Provide a clear setting for each relevant processing task that controls whether paid AI may be used as a fallback. For example, the user may enable paid AI fallback for PDF extraction while leaving it disabled for other tasks.
+
+When paid fallback is disabled, the system must not send the affected content to a paid API, even if all configured free alternatives fail. It should retain successful extraction results, mark only the unresolved pages or regions, explain which methods were attempted and why they failed, and allow the user to request another attempt later.
+
+When paid fallback is enabled, use it only after the configured free or local methods have been attempted and found insufficient. Apply the normal provider authorisation and spending limits, identify the provider and expected cost before the request, and never bypass a hard spending limit. Do not silently switch to an unconfigured provider or paid service.
+
+The user should be able to configure which free alternatives are available as well as whether paid AI fallback is permitted. Disabling paid fallback must not disable free or local recovery methods.
+
 ### PDF page representation
 
 Each page should retain enough information to support both search and later visual interpretation:
