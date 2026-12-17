@@ -108,3 +108,14 @@ Archive operations must also be resumable and safe to retry. An interrupted or f
 ## Open decisions
 
 The exact integrations with Obsidian and existing file viewers, source acquisition methods, data schemas, archive formats, presentation export format and deployment details will be decided during implementation.
+
+
+## Continuous, incremental knowledge updates
+
+The knowledge base is maintained continuously as material arrives. The system should record useful information from each processed source rather than waiting for all lectures or documents about a topic to be collected.
+
+A passing mention of a concept is recorded in its original context and associated with a lightweight topic record. A full standalone topic page is created when enough substantive material is available, such as a dedicated lecture, several meaningful explanations or an explicit user request. When that page is created, earlier mentions are linked to it.
+
+Later lectures, tutorials, exercises and personal solutions are matched to existing topics. Relevant new details are proposed as additions to the existing pages, avoiding duplicate pages and repeated explanations. Every addition retains its precise source provenance.
+
+This is an incremental process: topic pages grow and are refined over time. Existing user edits and source history remain protected, and knowledge changes follow the review workflow described in the knowledge base requirements.
