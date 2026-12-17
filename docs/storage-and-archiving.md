@@ -66,8 +66,8 @@ The archive is a source repository, not a dependency for opening permanent prese
 
 The application should provide an explicit semester finalisation workflow.
 
-1. **Check completeness.** Identify sources that have not been processed, proposed changes that have not been reviewed, and presentations or knowledge pages that are incomplete. Show unresolved items rather than silently ignoring them.
-2. **Finish knowledge consolidation.** Update the relevant topic pages and learning resources. The user retains control over proposed changes through the existing keep or discard review.
+1. **Check completeness.** Identify sources that have not been processed, unresolved high impact exceptions that require user attention, and presentations or knowledge pages that are incomplete. Show unresolved items rather than silently ignoring them.
+2. **Finish knowledge consolidation.** Update the relevant topic pages and learning resources. Routine knowledge updates happen automatically. The user is interrupted only for exceptional high impact cases, such as destructive changes or changes that would overwrite user authored content.
 3. **Check independence.** Verify that permanent presentations include the assets and content they need to function without original source files. Check that Obsidian notes and presentations use stable source identifiers rather than paths tied to active storage.
 4. **Prepare the archive.** Collect the selected original files and bulky derived data. Create a manifest and calculate or verify file hashes.
 5. **Copy to the destination.** Copy the archive to the configured external drive or cloud folder. The operation should be resumable.
@@ -146,3 +146,12 @@ The cleanup policy should be explicit and configurable. It must not delete user 
 - The active database must remain local.
 - The system must distinguish original sources, compact permanent knowledge and disposable intermediate data.
 - Archive formats and manifests should be documented and stable enough to support future migration.
+
+
+## Source identity and course associations
+
+A source has one stable identifier regardless of how many courses use it or where its file is stored. The source catalogue should keep the source record and original file once, then associate that source with every relevant course. Do not create duplicate source records or archive copies merely to make a source available in another course.
+
+A source segment inherits the identity of its parent source and adds a precise location, such as a page, slide, timestamp, heading or exercise identifier. The same segment may be referenced by multiple topics, including topics in different courses. These are explicit relationships, not copied source content.
+
+Topics remain course specific. Each topic belongs to exactly one course and retains its own knowledge page, explanations, exercises and personal notes. Cross course connections link independent topic identifiers without merging their content. All source and topic references must use stable identifiers rather than filesystem paths or display names, so moving or renaming files does not break the catalogue.
