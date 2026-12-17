@@ -62,6 +62,18 @@ The router may use different model tiers for routine classification, substantive
 
 The system is not an AI tutor. Conversational tutoring, guided teaching sessions and adaptive tutoring are outside the current scope. Exercise generation and adding researched supplementary material are in scope.
 
+## Optional paid fallback for non AI processing tasks
+
+Some workflows primarily use local or free tools but may benefit from paid AI as a last resort when extraction fails. PDF extraction is a representative example: the normal text extraction path should be attempted first, followed by configured local or free alternatives such as OCR or page rendering and local image analysis.
+
+Paid AI fallback must be a separate, configurable permission for each relevant task type. It must not be inferred from the fact that the user has configured an API key or permits paid AI for other workflows. A user may intentionally use paid AI for knowledge synthesis while prohibiting paid AI fallback for PDF extraction.
+
+When paid fallback is disabled for a task, attempt the enabled free or local alternatives, but never send the content to a paid provider as a recovery step. If those methods fail, preserve all successful results and mark the remaining content as unresolved with exact locations, attempted methods and failure reasons. The user can later change the setting or explicitly request another processing attempt.
+
+When paid fallback is enabled, invoke it only after the configured free or local alternatives have failed or produced insufficient results. Apply provider authorisation, cost estimation and monthly spending limits before sending a request. Never silently exceed a hard spending limit or switch to an unconfigured provider.
+
+Settings should make the distinction explicit between the normal paid AI workflows, optional paid fallbacks and free or local processing methods. Turning off paid fallback must not turn off free recovery methods.
+
 ## Batching, retrieval and incremental processing
 
 Reduce API usage by preparing structured task packages locally and combining related work where doing so does not reduce quality.
