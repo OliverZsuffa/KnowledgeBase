@@ -32,6 +32,16 @@ Every imported or acquired source follows the same high level workflow:
 
 The application should display a clear status for each stage. A source can be registered but not yet extracted, or extracted but still awaiting synthesis. These states must not be confused.
 
+## Source versioning and changed documents
+
+When an imported source changes, retain each distinct version as an immutable source version rather than replacing the previous file. Record its hash, import time, available version metadata and relationship to the preceding version.
+
+Compare new versions at the most useful structural level, such as PDF pages, PowerPoint slides or transcript segments. Identify added, removed and changed content, and preserve the mapping to the exact version and source location. For large documents, process unchanged sections from existing extraction results and reprocess only changed or newly added sections where reliable comparison is possible.
+
+A new version must not silently erase the provenance of knowledge derived from an earlier version. Knowledge additions and corrections must point to the source version that supports them. If a changed page invalidates or supersedes an earlier statement, preserve the earlier evidence and record the relationship to the new version.
+
+Keep previous versions available for inspection and source navigation. Storage policies may later allow older versions to be moved to an archive, but must not silently discard them as part of ordinary reprocessing.
+
 ## Duplicate detection and content overlap
 
 Duplicate handling must distinguish identical files from documents that contain overlapping or repeated information. A matching filename or similar wording is not sufficient reason to discard a source.
