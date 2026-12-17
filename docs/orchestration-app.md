@@ -100,6 +100,20 @@ Selecting an original source should open it in an appropriate viewer or external
 
 Selecting a knowledge topic should open the corresponding Obsidian note. Selecting a presentation should open it in the browser.
 
+### Enriching and creating learning material
+
+The application must also let the user actively expand a course's learning resources. This should be available from the relevant course or topic, not hidden in a separate AI playground.
+
+The user may request actions such as:
+
+- **Research a topic:** find useful external explanations, articles and videos for a topic such as B trees. Present candidate resources with a short explanation of their relevance and quality. The user can choose what to include. Extract useful knowledge into the relevant topic page, retaining links and clear external-source attribution.
+- **Create an interactive learning element:** request a visualisation or interactive model, such as a B tree where the user can insert and delete keys and observe node splits. Add it to the relevant presentation or topic resource.
+- **Generate practice exercises:** create mock exercises for a topic, with configurable difficulty and question types. Include solutions and explanations, and keep generated exercises distinguishable from official university assignments.
+
+These actions should use the existing course knowledge and source material as context. The user should be able to describe the desired result in ordinary language. The system should clarify only genuinely necessary details, show what it plans to add and where, and preserve source references. Generated or externally sourced content must never be presented as official course material.
+
+The application should make it easy to review, accept, edit or discard proposed additions. It should not silently rewrite the user's notes or replace existing material.
+
 ## 4. Search and information navigation
 
 Search is one of the application's core features. It must do more than find filenames.
