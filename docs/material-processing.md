@@ -10,10 +10,11 @@ Common university inputs are:
 2. Lecture recordings, supplied as MP3 audio or video files.
 3. Homework sheets, usually PDFs.
 4. The user's own handwritten solutions, exported from OneNote as PDFs.
+5. PowerPoint presentations, used occasionally.
 
 Additional inputs may include research papers, books or reports where permitted, saved web pages, articles, documentation and video links.
 
-These formats contain different kinds of information. The system must use an appropriate extraction method for each type instead of treating every file as plain text.
+PDF is the primary document format and should receive the most complete extraction and quality assurance. PowerPoint must also be supported, but can initially receive a narrower implementation. The system should use format appropriate extraction rather than treating every file as plain text.
 
 Original files and acquired source copies are preserved. Processing creates derived data that can be inspected, corrected and regenerated.
 
@@ -31,17 +32,72 @@ Every imported or acquired source follows the same high level workflow:
 
 The application should display a clear status for each stage. A source can be registered but not yet extracted, or extracted but still awaiting synthesis. These states must not be confused.
 
-## University material
+## PDF extraction: primary document pipeline
 
-### Lecture slides
+PDF is the primary document format. It is used for lecture slides, homework sheets, handwritten solutions and many external papers. The extraction pipeline should distinguish digitally generated PDFs from scanned or image based PDFs.
 
-1. Read embedded PDF text directly and avoid OCR when text is available.
-2. Preserve page numbers, reading order, headings, lists and text positions where useful.
-3. Preserve equations and mathematical notation.
-4. Render pages when diagrams, screenshots or layout carry additional information.
-5. Extract relevant images and associate them with their original pages.
-6. Use visual recognition selectively where text extraction is insufficient.
-7. Associate every extracted item with its PDF page.
+### Digital PDFs
+
+Use **PyMuPDF** as the initial extraction foundation. It can extract text and structural information, inspect images and render pages. The pipeline should:
+
+- Extract embedded text directly, avoiding OCR when reliable text is available.
+- Preserve page numbers and associate every extracted element with its original page.
+- Retain text blocks, words and their bounding boxes where useful.
+- Reconstruct reading order carefully, especially for multi column pages and complex layouts.
+- Identify headings, paragraphs, lists and other structural elements where possible.
+- Extract images and retain their page locations.
+- Preserve mathematical notation and equations as extracted text when reliable.
+- Render the original page or relevant region when diagrams, equations, tables or layout carry information that text extraction cannot preserve.
+
+Plain text extraction alone is not sufficient. It can lose reading order, spatial relationships and visual meaning. The system should retain layout information and access to the original page so that uncertain or visually complex content can be checked.
+
+### Scanned and image based PDFs
+
+First inspect whether a page contains usable embedded text. Apply OCR only to pages that need it, rather than OCR processing every page indiscriminately.
+
+The initial options are:
+
+- **PyMuPDF OCR integration** for a straightforward extension of the PDF pipeline.
+- **PaddleOCR** as an alternative for more advanced layout analysis, including recognition of headings, paragraphs, tables, formulas, images and reading order.
+- **OCRmyPDF** may be useful for producing a searchable PDF with an OCR text layer, while retaining the page appearance.
+
+The implementation should benchmark representative university documents before selecting a final OCR configuration. It should compare recognition quality, layout preservation, processing time and language support. German and English must both be supported.
+
+OCR output is a recognition result, not an unquestionable source of truth. Mark low confidence or uncertain passages and keep the original page image available for verification.
+
+### PDF page representation
+
+Each page should retain enough information to support both search and later visual interpretation:
+
+- Original source identifier and page number.
+- Extracted text and structural blocks.
+- Text or block coordinates where available.
+- Extracted images and their page locations.
+- Rendered page image or a reproducible way to render it.
+- OCR status and confidence where applicable.
+- Warnings for missing, unreadable or uncertain content.
+
+Do not flatten an entire PDF into one large text string. Page level structure and source locations are essential for precise citations and navigation.
+
+## PowerPoint extraction: secondary supported format
+
+PowerPoint files must be supported, although PDF remains the primary target for extraction quality and implementation effort.
+
+Use **python-pptx** as the initial tool for PPTX files. Extract:
+
+- Slide titles and text.
+- Text boxes and their positions.
+- Slide numbers and basic structure.
+- Images and embedded media where accessible.
+- Shape and grouping information where useful.
+
+Text extraction cannot fully represent every visual relationship on a slide. Render slides to images when necessary, especially when diagrams, spatial layout, screenshots or visual annotations carry information that is not represented in extracted text.
+
+Every extracted item must retain its slide number and source reference. The system should not assume that a PowerPoint slide and a PDF page have identical structures, but both should map into the same general content representation.
+
+Older PPT files are not part of the initial priority unless real course material requires them.
+
+## Other university material
 
 ### Lecture recordings
 
@@ -58,7 +114,7 @@ Audio transcription is the primary path. Video analysis is an additional capabil
 
 ### Homework sheets
 
-1. Attempt direct text extraction first.
+1. Attempt direct PDF text extraction first.
 2. Preserve exercise numbering, subquestions and instructions.
 3. Preserve mathematical expressions.
 4. Render pages containing diagrams, plots, tables or other visual information.
@@ -76,44 +132,47 @@ Audio transcription is the primary path. Video analysis is an additional capabil
 
 The original page image remains authoritative. Recognition must never silently replace the handwritten original.
 
+## Common representation and provenance
+
+PDFs, PowerPoint files and other source types use different extraction methods, but their results must enter the same downstream knowledge pipeline.
+
+The common representation should support:
+
+- Text and headings.
+- Mathematical expressions.
+- Images and diagrams.
+- Tables and structured lists.
+- Transcript segments with timestamps.
+- PDF page and PowerPoint slide references.
+- Exercise and subquestion identifiers.
+- Element positions and layout information where available.
+- Recognition confidence or uncertainty.
+- Stable source identifiers and original links.
+- Local archived file references where available.
+
+A content item should retain its source identity, precise location and content type. For example, a paragraph extracted from a PDF should point to its page, while text extracted from PowerPoint should point to its slide. A reader must be able to open the original source from the knowledge base or a generated presentation.
+
+The common representation should not erase format specific information. It should provide a shared interface for downstream processing while retaining the original extraction details needed for verification and future reprocessing.
+
 ## External research sources
 
 External research should enter the same source catalogue and processing pipeline as university material. The goal is to make a downloaded paper or saved article behave like another course document: searchable, connected to topics and directly citable.
 
 For each resource, preserve available metadata:
 
-- Original URL and title
-- Author, publisher or organisation
-- Publication date, if available
-- Date accessed or downloaded
-- Local archived file and file hash, if acquired
-- Usage or licence information when available
-- Exact page, section, paragraph or timestamp references
+- Original URL and title.
+- Author, publisher or organisation.
+- Publication date, if available.
+- Date accessed or downloaded.
+- Local archived file and file hash, if acquired.
+- Usage or licence information when available.
+- Exact page, section, paragraph or timestamp references.
 
 Prefer downloading papers, reports and documents when a legitimate download is available. For websites, save a local snapshot or extract relevant content where technically and legally permitted. If downloading is unavailable or not permitted, retain the original link and process accessible content without bypassing restrictions.
 
 Videos should be registered as linked sources. Extract transcripts or captions when legitimately accessible, preserve timestamps and link to the original video. Do not assume the video itself can or should be downloaded.
 
 External sources must be labelled as supplementary research. Preserve the difference between the original source, extracted content and AI generated synthesis.
-
-## Common representation and provenance
-
-All extraction methods should produce data usable by the same downstream knowledge pipeline.
-
-The common representation should support:
-
-- Text and headings
-- Mathematical expressions
-- Images and diagrams
-- Tables and structured lists
-- Transcript segments with timestamps
-- PDF page and slide references
-- Exercise and subquestion identifiers
-- Recognition confidence or uncertainty
-- Stable source identifiers and original links
-- Local archived file references where available
-
-Every extracted item must retain its source identity and precise location. A reader must be able to open the original source from the knowledge base or a generated presentation.
 
 ## Quality and failure handling
 
@@ -134,15 +193,19 @@ A source with some unreadable content should still contribute its successfully e
 Recommended implementation order:
 
 1. Digitally generated PDFs, covering lecture slides and homework sheets.
-2. MP3 transcription with timestamps.
-3. Video audio extraction and transcription.
-4. External PDF and paper acquisition and processing.
-5. Handwritten PDF recognition with page image verification.
-6. Selective visual analysis of slide images and video frames.
-7. Website and other external source extraction.
+2. Scanned PDF detection and selective OCR.
+3. PowerPoint PPTX extraction and slide rendering where needed.
+4. MP3 transcription with timestamps.
+5. Video audio extraction and transcription.
+6. External PDF and paper acquisition and processing.
+7. Handwritten PDF recognition with page image verification.
+8. Selective visual analysis of slide images and video frames.
+9. Website and other external source extraction.
 
 ## Design constraints
 
+- Prioritise PDF extraction quality and precise page level provenance.
+- Support PowerPoint without allowing its less frequent use to delay the PDF pipeline.
 - Prefer local extraction when it provides sufficient quality.
 - Use cloud AI selectively for tasks that need stronger reasoning, visual understanding or synthesis.
 - Do not upload entire files to a cloud model when local extraction can provide the required information.
