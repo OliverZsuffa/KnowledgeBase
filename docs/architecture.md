@@ -2,47 +2,43 @@
 
 ## Overview
 
-KnowledgeBase is a local first application that turns university materials into a structured, searchable learning system.
+KnowledgeBase is a local first application that connects existing tools and turns university materials into a structured, searchable learning system.
 
-It consists of four cooperating parts:
+It consists of five cooperating parts:
 
-1. **Orchestration application:** manages courses, files, schedules, processing jobs and costs.
+1. **Orchestration application:** manages courses, imports, processing jobs and configuration.
 2. **Processing pipeline:** extracts content, identifies relevant topics and coordinates AI tasks.
-3. **Knowledge base:** stores consolidated topic explanations and source references.
-4. **Learning interfaces:** Obsidian for notes and a browser for interactive presentations.
-5. **Learning content enrichment:** external resource discovery, supplementary research, interactive learning components and generated practice exercises.
+3. **Knowledge base:** stores consolidated topic explanations and source references, primarily as Obsidian compatible Markdown.
+4. **Learning interfaces:** existing applications for source files and Obsidian, plus a browser for interactive presentations.
+5. **Content enrichment:** external research, supplementary sources, interactive learning components and generated practice exercises.
+
+The application should connect and organise existing tools rather than recreate their core functionality. The exact integration methods remain an implementation decision.
 
 ## Data flow
 
 ```text
-Course materials
+University material or requested external research
       |
       v
-File intake and original archive
+Source acquisition and original archive
       |
       v
 Local extraction and metadata
       |
       v
-Topic matching and retrieval
+Topic matching, retrieval and provenance
       |
       v
-AI synthesis and proposed updates
+Proposed knowledge updates and generated resources
       |
       v
-Knowledge base review and update
-      |
-      v
-Supplementary research and generated learning content
+User review: keep or discard
       |
       v
 Knowledge base and presentation updates
       |
       v
-Presentation generation
-      |
-      v
-Obsidian and browser
+Obsidian, existing source applications and browser slides
 ```
 
 The orchestration application coordinates this flow. Individual stages should be replaceable without redesigning the entire system.
@@ -57,16 +53,17 @@ Routine tasks should run locally where practical:
 - Metadata management and search
 - Presentation rendering
 
-Cloud AI should be reserved for tasks that benefit from language model reasoning, such as consolidating explanations, resolving topic relationships, researching supplementary material and generating exercises or interactive component specifications. External research must retain source links and be clearly distinguished from university material.
+Cloud AI should be reserved for tasks that benefit from language model reasoning, such as consolidating explanations, researching supplementary material and generating exercises or interactive component specifications.
 
 ## Storage principles
 
-- Original materials are immutable.
+- Original university materials and acquired external sources are preserved.
 - Extracted text and transcripts are derived data.
 - Knowledge pages are editable Markdown files.
-- SQLite stores application metadata, job state, relationships and cost records.
+- SQLite stores application metadata, source records, relationships, job state and cost records.
 - Generated presentations are rebuildable outputs.
-- Every derived claim should retain references to its source material.
+- Every factual claim should retain references to the most precise available source location.
+- External sources and AI generated content must be distinguishable from official course material.
 
 ## Reliability
 
@@ -74,4 +71,4 @@ Processing should be resumable. Each stage records its status and errors so a fa
 
 ## Open decisions
 
-Technology choices, exact folder structure, data schemas and deployment details will be documented as they are decided.
+The exact integrations with Obsidian and existing file viewers, source acquisition methods, data schemas and deployment details will be decided during implementation.
