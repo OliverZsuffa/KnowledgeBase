@@ -37,13 +37,13 @@ Local extraction and metadata
 Topic matching, retrieval and provenance
       |
       v
-Proposed knowledge updates and generated resources
+Automatic topic matching and knowledge maintenance
       |
       v
-User review: keep or discard
+Change history, validation and exception handling
       |
       v
-Knowledge base and presentation updates
+Knowledge base and affected presentation updates
       |
       v
 Obsidian, existing source applications and browser slides
@@ -112,10 +112,10 @@ The exact integrations with Obsidian and existing file viewers, source acquisiti
 
 ## Continuous, incremental knowledge updates
 
-The knowledge base is maintained continuously as material arrives. The system should record useful information from each processed source rather than waiting for all lectures or documents about a topic to be collected.
+The knowledge base is maintained continuously and autonomously as material arrives. The system should record useful information from each processed source rather than waiting for all lectures or documents about a topic to be collected. Routine additions, clarifications, source links, topic relationships and updates to AI maintained content happen automatically, without per change approval.
 
 A passing mention of a concept is recorded in its original context and associated with a lightweight topic record. A full standalone topic page is created when enough substantive material is available, such as a dedicated lecture, several meaningful explanations or an explicit user request. When that page is created, earlier mentions are linked to it.
 
-Later lectures, tutorials, exercises and personal solutions are matched to existing topics. Relevant new details are proposed as additions to the existing pages, avoiding duplicate pages and repeated explanations. Every addition retains its precise source provenance.
+Later lectures, tutorials, exercises and personal solutions are matched to existing topics. Relevant new details are added to the existing pages automatically, avoiding duplicate pages and repeated explanations. Every addition retains its precise source provenance.
 
-This is an incremental process: topic pages grow and are refined over time. Existing user edits and source history remain protected, and knowledge changes follow the review workflow described in the knowledge base requirements.
+The system maintains a change history and supports rollback. User authored passages are protected from automatic overwriting. Safe parts of a task should continue even if another part is uncertain. Only exceptional high impact cases, such as destructive changes, ambiguous topic merges or changes that would overwrite user authored content, should interrupt automation. Minor ambiguities and ordinary source disagreements should be recorded with uncertainty rather than sent to the user for approval.
