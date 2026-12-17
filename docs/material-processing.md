@@ -266,3 +266,14 @@ Update AI maintained knowledge automatically, retaining source provenance and re
 Record the version comparison, page mapping, changed regions, confidence, processing methods and downstream updates in the change history. Support rollback of derived knowledge changes while retaining all original source versions.
 
 A full re-extraction or reprocessing remains possible when extraction software changes, the comparison is unreliable or the user requests it. It is not the default response to an ordinary revised upload.
+
+## Interpreting explanations, contradictions and corrections
+
+Extracted course material must be interpreted within the scope of the actual course. The official slides, lecture explanations, tutorials, assignments and other university supplied materials define what belongs in course knowledge. AI may add intermediate reasoning steps, clarify terminology, explain why a method works and provide focused examples, but these additions must directly support understanding of the covered material. They must not automatically introduce adjacent theory, advanced variants, unrelated applications or substantial prerequisite content.
+
+Keep AI explanatory additions distinguishable from content explicitly supplied by the university. Do not create separate prerequisite topic pages or expand course coverage automatically. A user can deliberately request broader research through the separate research and enrichment workflow.
+
+When sources appear to contradict one another, retain both source statements and their precise locations, then flag the discrepancy for manual resolution. The system must not choose a winner or silently rewrite the knowledge page.
+
+An unmistakable lecturer correction is different from an unresolved contradiction. If the lecturer explicitly identifies an earlier statement as wrong and supplies the correction, automatically update the AI maintained explanation. Preserve links to both the original statement and the correction, and record the change in the audit history. If the lecturer's intent or the corrected content is ambiguous, do not apply an automatic correction. Flag it as an ordinary contradiction for the user to resolve.
+
