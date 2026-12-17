@@ -85,6 +85,20 @@ Archiving must be non destructive until the destination copy has been verified. 
 
 See [Storage and Archiving](storage-and-archiving.md) for the lifecycle and detailed requirements.
 
+## Shareability and independent presentation access
+
+Shareability is a product requirement. A person receiving a presentation should be able to open and use it without installing KnowledgeBase or having access to the user's local database, Obsidian vault, original files or processing backend.
+
+The application should be able to export a presentation as a portable browser based package. The package should include the presentation, all required scripts, styles, images, fonts and interactive component assets. It should run in a standard modern browser, ideally offline after download, and should not require a connection to the KnowledgeBase application or its backend.
+
+A presentation may be shared as a folder or ZIP archive, or published through ordinary static web hosting. The recipient should not need a special account or application. Sharing one presentation must not require sharing the entire knowledge library.
+
+The export process must identify dependencies that cannot be bundled, such as external video links or original lecture files. It should preserve useful online references, but must not expose private local paths or assume the recipient can access files on the author's computer. Where an original source cannot be shared, the presentation should still teach the topic independently and make the limitation clear.
+
+The export should preserve interactive behaviour, responsive layout, accessibility and source citations. It should not include API keys, private credentials, internal database contents or unrelated personal material. The desktop application remains the authoring and management environment, while the exported presentation is an independent deliverable.
+
+See [Interactive Presentations](presentations.md) for export and portability requirements.
+
 ## Reliability
 
 Processing should be resumable. Each stage records its status and errors so a failed job does not require restarting the entire pipeline. Reprocessing should be safe and should not create duplicate sources or notes.
@@ -93,4 +107,4 @@ Archive operations must also be resumable and safe to retry. An interrupted or f
 
 ## Open decisions
 
-The exact integrations with Obsidian and existing file viewers, source acquisition methods, data schemas, archive formats and deployment details will be decided during implementation.
+The exact integrations with Obsidian and existing file viewers, source acquisition methods, data schemas, archive formats, presentation export format and deployment details will be decided during implementation.
