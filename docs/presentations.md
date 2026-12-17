@@ -38,6 +38,16 @@ When a topic changes, only the affected presentation content should need to be r
 
 Where useful, presentations can include interactive diagrams, expandable explanations, step by step derivations and exercises with solutions. Interactions should support learning rather than add decoration.
 
+The user should be able to request new interactive elements for an existing topic. Examples include a B tree visualisation that supports insertion, deletion and search, or an interactive SQL query exercise. These should be functional learning tools with meaningful state changes and feedback, not merely animated illustrations.
+
+Interactive elements should be reusable components where practical. Their content and behaviour should be described in a structured specification and rendered by the presentation system. They should be testable, reproducible and linked to the topic they teach.
+
+## Practice material
+
+The system should generate mock exercises on request. The user may specify a topic, difficulty or exercise format, or let the system choose suitable practice based on the course material. Exercises should include solutions and explanations, ideally revealed only when requested.
+
+Generated exercises must be labelled as practice material and kept distinct from official assignments and tutorial sheets. Where an exercise is based on a particular course concept, retain links to the relevant knowledge page and original sources.
+
 ## Access
 
 Presentations should run locally in a standard browser and link back to the relevant Obsidian notes and original sources.
