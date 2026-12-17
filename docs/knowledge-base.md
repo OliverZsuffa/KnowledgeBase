@@ -47,6 +47,16 @@ A source that cannot be downloaded should still be usable as a linked source, wi
 
 External material must be labelled as supplementary, not university supplied. Videos should normally be linked with useful timestamps and descriptions rather than copied.
 
+Research is initiated deliberately by the user for a topic or question. Its purpose is to improve the existing course knowledge base and the relevant interactive presentations, not to create a separate collection of recommended resources. The system should integrate useful findings into existing topic pages and update affected presentation content where appropriate. It must not generate standalone supplementary resources, extra exercises or separate presentations as a side effect of research. Those remain independent capabilities that the user can request separately.
+
+Research may go somewhat beyond what the lecturer covered when the additional depth helps explain the existing topic. This can include clearer explanations, alternative examples, relevant technical detail and useful background. Keep this depth focused on the topic. Exclude unrelated theory, tangential applications and advanced material that does not materially improve understanding. Clearly label supplementary explanations so they cannot be mistaken for official course content. Preserve the course's original scope and explanations alongside the enrichment.
+
+The system should assess source credibility and relevance before integrating findings. Prefer official university material and academic publications, followed by reputable textbooks, established educational institutions and authoritative technical documentation. High quality educational videos and articles may also be used. Evaluate the actual source and the specific claim, not just the reputation of the hosting website. Consider author expertise, publisher or institution, publication date, evidence and citations, technical accuracy, relevance to the topic and whether the source is primary or secondary. Prefer primary sources for factual or technical claims when practical. Do not treat search ranking, popularity or confident wording as evidence of reliability.
+
+Use more than one independent source for consequential claims when practical. A single authoritative source may be sufficient for a narrow technical fact, but the system should not manufacture consensus where evidence is limited. If sources disagree, preserve the competing claims and their precise references, describe the nature of the disagreement and avoid silently selecting one. Distinguish genuine factual disagreement from differences in terminology, assumptions, scope or version. Record uncertainty when credibility or interpretation is limited.
+
+Integrate only information that adds meaningful explanatory value. Avoid duplicating material already covered clearly in the knowledge base. Each addition should retain its source, exact supporting location where available, access metadata and a clear indication that it is supplementary research. Update only the affected topic sections and presentation content, preserving user authored passages and recording the change for inspection and rollback.
+
 ## Provenance and links
 
 Every source receives a stable identifier. Every sourced explanation should link to the original source and, where possible, the exact location within it.
