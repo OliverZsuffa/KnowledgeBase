@@ -232,3 +232,37 @@ Topic associations should be updated when new material is imported or when topic
 Do not move, rewrite or duplicate original extracted source content into topic pages merely to create these relationships. Canonical topic pages are separately maintained knowledge documents, built from referenced source material through the review workflow.
 
 This separation allows source extraction to be repeated or improved without losing topic relationships, and allows topic pages to evolve without changing the source record.
+
+
+## Incremental comparison of source versions
+
+Large lecture documents may be revised repeatedly during a semester. For example, a lecturer may maintain one large PDF containing hundreds of slides and occasionally upload a corrected version. The system must not treat every upload as an entirely new document or reprocess every page unnecessarily.
+
+When a new file is likely to be a revision, compare it with the latest known version of the same source. Keep both files as immutable versions under one stable source identity. Detect likely replacements automatically using multiple signals, including filename, course, title, document metadata, page count and content similarity. The user must be able to correct a mistaken match.
+
+### Page and slide matching
+
+The comparison must work even when pages have been inserted, deleted, reordered or moved. Page number alone is not a reliable identity. Use a combination of:
+
+- Extracted text and structural content fingerprints.
+- Visual page fingerprints or perceptual image similarity, to detect layout, diagram and image changes that text comparison would miss.
+- Page dimensions and layout information.
+- Sequence alignment across neighbouring pages, to identify moved or inserted sections and avoid incorrectly matching repeated or nearly identical slides.
+
+Classify pages or matched page regions as unchanged, modified, added, deleted or moved. Where useful, identify which text blocks, images, equations or diagram regions changed within a page. Comparison confidence should be retained, and uncertain matches should not be treated as certain facts.
+
+### Selective reprocessing
+
+Reuse extraction results and topic associations for unchanged pages. Extract or visually analyse only new and modified pages, plus any neighbouring context genuinely needed to interpret them. Update page mappings for moved content without needlessly reprocessing its content.
+
+A deleted page should disappear from the current version's page structure, but remain accessible in the older version. A moved page should retain its content identity while its current page location changes. Citations must identify the exact source version and page location, so a reference to an earlier version remains accurate.
+
+### Propagating changes into knowledge
+
+For each changed, added or deleted page, find the affected source segments, topic associations, knowledge page passages, exercises and presentations. Reconsider only those dependent items. Unchanged parts of the source and unrelated topics must not be sent through full synthesis again.
+
+Update AI maintained knowledge automatically, retaining source provenance and recording what changed and why. Protect manually authored passages. If a revised slide contradicts an earlier slide, preserve both version histories and make the current explanation clear about which version it follows. Do not silently erase the historical information.
+
+Record the version comparison, page mapping, changed regions, confidence, processing methods and downstream updates in the change history. Support rollback of derived knowledge changes while retaining all original source versions.
+
+A full re-extraction or reprocessing remains possible when extraction software changes, the comparison is unreliable or the user requests it. It is not the default response to an ordinary revised upload.
