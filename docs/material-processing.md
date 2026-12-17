@@ -198,6 +198,18 @@ Research may extend beyond the material explicitly covered in lectures when doin
 
 Integrate only findings that add meaningful value and are not already adequately covered. Update the relevant existing topic pages and affected presentation sections, rather than creating duplicate topic pages or separate resources. Retain the source identity, original URL, author or organisation, publication date and access date when available, local archived copy where permitted, and precise page, section, paragraph or timestamp references. Protect user authored content and record every change with its supporting sources so it can be inspected and rolled back.
 
+## Manual correction of extracted content
+
+Users must be able to inspect problematic source pages or regions alongside the extracted result, see why extraction was considered uncertain or unsuccessful, and correct the recognised content themselves. They may also request another attempt using a different configured extraction method.
+
+A manual correction is a persistent, authoritative correction to the derived extraction result for that specific source version and location. Save it separately from both the immutable original source and the machine generated extraction output. Retain the original extraction, the corrected version, the source page or region, the user correction timestamp and the relevant processing history.
+
+Future indexing, synthesis, search and other downstream processing must use the corrected result by default. A later automatic retry, re-extraction, OCR run or model update must never silently overwrite a manual correction. If a new extraction produces a potentially better result, preserve it as a separate candidate and let the user compare or explicitly replace the existing correction.
+
+Manual corrections must remain associated with the exact source version and location. If a new version of a document is imported, do not automatically apply an old correction to a page that merely appears similar. The system may suggest carrying it forward when page matching is sufficiently reliable, but should preserve the original correction and require confirmation where the match or meaning is uncertain.
+
+Record corrections in the change history and make them reversible. The original source file and original machine extraction must remain available for audit and comparison.
+
 ## Quality and failure handling
 
 - Keep original university files and acquired source copies unchanged.
