@@ -150,3 +150,14 @@ The core entities are:
 - Source provenance remains attached to each sourced addition or claim wherever practical. The source catalogue resolves stable source identifiers to their current local or archived location.
 
 This is a logical model, not a commitment to a particular set of SQL tables. The physical schema should be designed during implementation while preserving these ownership and integrity rules.
+
+
+## AI services and cost controls
+
+AI orchestration is a replaceable backend service. It uses provider adapters and a central model router to select an appropriate configured model for each task. Users can supply their own API keys for supported providers. Credentials are stored securely through operating system credential storage and are never included in source files, logs or exported presentations.
+
+The router considers task requirements, model capabilities, quality needs, provider availability, estimated cost and the active user's spending preferences. It selects the lowest cost model that is suitable, while allowing manual overrides and provider preferences. Local extraction, transcription, indexing, search and presentation rendering should remain local wherever practical.
+
+Usage is recorded per task and attributed to the user profile that initiated it. Each profile has a configurable monthly target, warning threshold and maximum spend. The default policy warns at the target, pauses new billable cloud tasks at the maximum and requires explicit user authorisation to increase the limit or permit additional spending. Local work continues while cloud tasks are paused.
+
+See [AI Architecture and Cost Management](ai-architecture.md) for provider support, model routing, batching, caching, credentials, usage tracking and budget behaviour.
