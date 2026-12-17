@@ -1,0 +1,9 @@
+# Documentation
+
+- [System Architecture](architecture.md): overall components, data flow and storage principles.
+- [Orchestration Application](orchestration-app.md): dashboard, course management, file intake and user controls.
+- [Scheduling and Processing](scheduling-and-processing.md): material tracking, batching logic and study schedule integration.
+- [Knowledge Base](knowledge-base.md): canonical topic pages, Obsidian integration and source tracking.
+- [Interactive Presentations](presentations.md): generated learning slides and interaction model.
+
+These documents describe the intended system. Technical choices that are not yet settled are treated as proposals, not implementation requirements.
