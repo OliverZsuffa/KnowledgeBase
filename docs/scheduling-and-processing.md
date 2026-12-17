@@ -79,3 +79,6 @@ If the study session moves to Saturday, the processing schedule is recalculated.
 ## User controls
 
 Provide automatic, scheduled, manual and urgent processing modes. The user should be able to inspect why a job was scheduled and which materials it will include.
+
+
+For provider configuration, API key security, automatic model selection, caching, usage records and hybrid budget enforcement, see [AI Architecture and Cost Management](ai-architecture.md).
