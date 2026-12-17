@@ -104,3 +104,41 @@ When new material arrives, the system should identify candidate topic relationsh
 The topic index is not a second copy of the source content. It is a set of references and metadata connecting source sections to topics. Canonical topic pages remain separately maintained explanations that synthesise referenced sources through the review process.
 
 This source first, topic indexed design preserves traceability while making topic based retrieval efficient. It also allows extraction methods and topic pages to change independently.
+
+
+## Incremental knowledge building
+
+Knowledge should be updated continuously as new material is imported. The system must not wait until an entire topic has been covered before recording useful information.
+
+A topic can first appear as a brief mention inside material about another subject. For example, a lecture may mention B trees as a technology that could be used to implement a particular system, without explaining how B trees work.
+
+In that situation:
+
+1. Record the mention in the relevant existing topic page, with a concise description of the context and a precise source reference.
+2. Create or update a lightweight topic record for B trees in the topic index. This records that the concept has appeared and points to the original mention.
+3. Do not invent a comprehensive explanation or fill a standalone topic page with unsupported content merely because the term appeared.
+
+When substantial material about B trees arrives, such as a dedicated lecture:
+
+1. Create a canonical B tree topic page if one does not already exist.
+2. Build its explanation from the available lecture material, preserving precise source references.
+3. Connect the earlier mention to the new topic page, so the original context remains discoverable.
+4. Update the topic index to reflect the new relationship.
+
+When later material arrives, such as tutorial slides, exercises, worked solutions or another lecture, identify the relevant existing topic and propose additions to that page rather than creating duplicate topic pages. Small details should be incorporated into the appropriate existing explanation or subsection, with their own source references.
+
+This process continues throughout the semester. Topic pages are living documents that become more complete as new sources arrive. They should be expanded, refined and corrected incrementally, not recreated from scratch after every lecture.
+
+### Topic maturity
+
+The topic index should distinguish between a concept that has merely been mentioned and one that has enough material for a substantive topic page. A lightweight topic record can exist before a full Markdown page is justified.
+
+The system should use the amount and nature of available material to decide when a full page is useful. A dedicated explanation, multiple substantive source sections or a user request may justify creating one. A passing mention alone normally creates a recorded relationship, not an invented explanation.
+
+### Preserve context and provenance
+
+A brief mention must retain the context in which it was made. When a full topic page is created later, link the earlier mention to it rather than moving or rewriting the original context.
+
+Every added or revised explanation must retain its own source references. If new material adds detail, contradicts an earlier explanation or changes the understanding of a topic, the system should make that change explicit. It must not silently erase the earlier source or conceal a disagreement.
+
+Incremental updates follow the established review and edit protection rules. Existing user authored material must never be overwritten silently. Accepted content becomes part of the maintained topic page, while discarded proposals leave the existing page unchanged.
