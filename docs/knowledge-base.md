@@ -61,9 +61,22 @@ New research, generated explanations and proposed changes should be presented fo
 
 Discarding a proposal must leave existing knowledge unchanged. Keeping it integrates the accepted material into the appropriate topic pages and indexes it as a normal source. Do not silently rewrite existing user content.
 
-## Organisation
+## Organisation and cross course connections
 
-Knowledge is organised by course but topics may link across courses. A concept should not need to be duplicated just because it is relevant in multiple subjects.
+Knowledge is organised into independent course spaces. Each topic page belongs to one course and retains that course's explanations, examples, exercises, source references and personal notes. Course content must not be automatically merged or made dependent on another course.
+
+Topics may nevertheless link across courses when they cover related concepts. For example, a Database Systems page about relational algebra may link to the corresponding mathematical foundations in Discrete Mathematics. These are references between independent topic pages, not shared pages or duplicated content.
+
+Cross course connections should:
+
+- Use stable topic identifiers rather than relying only on page titles or file paths.
+- Be stored as explicit relationships in the backend and represented as navigable links in Obsidian.
+- Optionally include a short explanation of why the topics are related.
+- Be proposed when useful, then accepted or rejected by the user. Accepted links should be reusable and should not need to be rediscovered on every visit.
+- Never cause content, sources or user edits to be copied or synchronised between courses.
+- Remain valid if a topic page is moved or renamed.
+
+Course navigation, search and AI synthesis should remain scoped to the selected course by default. The user may explicitly request cross course search or explore related topics in other courses. Cross course matching should be efficient: use metadata and local search or similarity methods to identify candidates, and reserve cloud AI calls for ambiguous or valuable suggestions. It should not require continuously comparing every page with every other page.
 
 Obsidian is the main interface for reading, searching, navigating and manually editing the Markdown knowledge base.
 
