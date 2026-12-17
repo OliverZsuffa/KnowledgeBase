@@ -154,3 +154,14 @@ A brief mention must retain the context in which it was made. When a full topic 
 Every added or revised explanation must retain its own source references. If new material adds detail, contradicts an earlier explanation or changes the understanding of a topic, the system should make that change explicit. It must not silently erase the earlier source or conceal a disagreement.
 
 Incremental updates happen automatically. Existing user authored material must never be overwritten. AI maintained content can be revised as new evidence arrives, with a history of changes and the ability to reverse them. The system should continue with safe updates even when one part of a source is ambiguous.
+
+
+## Course ownership and shared sources
+
+Each topic belongs to exactly one course. Its canonical explanation, examples, exercises, source references and personal notes remain independent of other courses. A concept covered in two courses therefore has two course specific topic records and knowledge pages, even when the concepts are closely related.
+
+Sources have a different ownership rule: one source may be relevant to multiple courses. The original file and source catalogue entry should be stored once, with separate associations to each relevant course. This avoids duplicate files while preserving course specific context.
+
+A source segment, such as a page, slide, timestamp or exercise, may be linked to multiple topics, including topics in different courses. Each topic association is an explicit reference and may record why the segment is relevant. Linking a source or segment to another course must not copy or synchronise knowledge page content.
+
+Use stable identifiers for semesters, courses, sources, source segments and topics. File paths and display titles may change, so they must not be used as the identity of an entity. Topic relationships and source references should continue to resolve after a page is renamed or moved.
