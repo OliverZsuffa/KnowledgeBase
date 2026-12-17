@@ -165,3 +165,20 @@ Sources have a different ownership rule: one source may be relevant to multiple 
 A source segment, such as a page, slide, timestamp or exercise, may be linked to multiple topics, including topics in different courses. Each topic association is an explicit reference and may record why the segment is relevant. Linking a source or segment to another course must not copy or synchronise knowledge page content.
 
 Use stable identifiers for semesters, courses, sources, source segments and topics. File paths and display titles may change, so they must not be used as the identity of an entity. Topic relationships and source references should continue to resolve after a page is renamed or moved.
+
+## Course scope and explanatory boundaries
+
+Canonical course knowledge must remain focused on material that is actually part of the university course. The slides, lectures, tutorials, assignments and other official course materials define that scope. The system must not automatically broaden a course topic into adjacent theory, advanced variants, unrelated applications or prerequisite topics merely because they could be useful.
+
+AI may improve the explanation of the covered material. It may add missing intermediate steps, clarify terminology, explain why a stated method works, and provide focused examples that directly support understanding of the material. Such additions must remain proportionate and relevant to the specific course content. They must be distinguishable from statements and explanations explicitly supplied by the university.
+
+Do not automatically create separate knowledge pages or substantial sections for prerequisite or related concepts that are not themselves covered in the course. If the user wants to go beyond the course, they can explicitly initiate the separate external research and enrichment workflow. That workflow must remain distinct from ordinary course knowledge maintenance.
+
+## Contradictions and explicit corrections
+
+When two course sources appear to contradict one another, preserve both statements with their exact source references and flag the discrepancy in the relevant knowledge page. Do not infer which statement is correct, silently reconcile the difference or overwrite one source with the other. Leave the conflict unresolved until the user explicitly states which interpretation is correct. Record the user's resolution while retaining the original source evidence and change history.
+
+A clear, explicit correction by the lecturer is a separate case. For example, when the lecturer explicitly states that an earlier explanation, definition or result was incorrect and gives the corrected version, the system may apply that correction automatically. Update the AI maintained explanation to reflect the correction, link both the original and correcting source locations, and record the change in history. Do not erase the earlier statement or its provenance.
+
+Only treat a statement as an automatic correction when the lecturer's intent to correct earlier material is unambiguous and the corrected content can be identified reliably. If the lecturer merely gives a different explanation, adds nuance, or appears to disagree without explicitly correcting the earlier statement, treat it as an ordinary contradiction and flag it for the user's manual resolution. Never allow an AI inference to turn an ambiguous disagreement into an automatic correction.
+
