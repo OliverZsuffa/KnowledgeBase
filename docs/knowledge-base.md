@@ -30,6 +30,14 @@ Existing user edits must be preserved. AI generated changes should be reviewable
 
 If sources disagree, the system should flag the discrepancy and show the relevant sources rather than silently choosing one explanation.
 
+## Supplementary research and generated knowledge
+
+The knowledge base is not limited to material supplied by the university. The user can request additional research on a topic, for example asking for a clearer explanation of B trees or useful videos demonstrating tree operations.
+
+The system should search for relevant external resources, assess their usefulness and present them for selection. It may extract and synthesise useful explanations into the appropriate topic page, but must retain the original resource link, identify the content as supplementary and distinguish it from university material. Videos should normally be linked with useful timestamps or descriptions rather than copied into the knowledge base.
+
+AI generated explanations, examples and exercises should also be identifiable as generated content. Proposed changes should be reviewable, and existing user edits must be preserved.
+
 ## Source tracking
 
 Every source receives a stable identifier. References should point to the most precise available location:
