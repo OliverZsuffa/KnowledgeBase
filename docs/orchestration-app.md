@@ -1,194 +1,200 @@
 # Application Interface
 
-## Design goal
+## Purpose
 
-The application is a practical control centre for managing courses, materials, schedules and processing. It must feel calm, fast and obvious to use.
+The application has two primary jobs:
 
-The interface must not become a collection of dashboards, statistics and decorative features. Every visible element needs a clear purpose. It must help the user understand the current state, make a decision or complete an action. If it does none of these things, it should not be included.
+1. **Import new material quickly.** The user drops in a file, identifies the course and what the material is, and the system takes care of processing it.
+2. **Find existing information quickly.** The user navigates through a course or searches for a concept and is taken directly to the relevant information, whether it is in an original file, a recording, an Obsidian note or another generated resource.
 
-The default experience should answer three questions:
+This is not a university planner. It should not manage the user's day, remind them when lectures start or present a timetable as its main purpose. Scheduling information may still be used internally to coordinate processing, but it should not dominate the interface.
 
-1. What do I need to do next?
-2. Is the system processing my materials correctly?
-3. Is anything missing or requiring my attention?
+The application should be quick to launch, quick to understand and quick to use. Every screen element and feature must have a clear purpose.
 
-## Overall window
+## Main layout
 
-Use one main application window with a stable, simple layout.
+Use one compact desktop window with three stable elements:
 
 - A narrow navigation sidebar on the left.
-- A main content area showing the selected section.
-- A small top bar containing the current course or page title and only relevant actions.
+- A main content area.
+- A prominent search field, accessible from anywhere in the application.
 
-The sidebar remains visible while navigating. It should contain these sections:
+The main navigation should contain:
 
-1. **Today**: the default home screen, focused on the user's next activities and anything requiring attention.
-2. **Courses**: course list, course details and schedules.
-3. **Materials**: files received by the system, organised by course and week.
-4. **Processing**: current and queued processing jobs, with controls and errors.
-5. **Settings**: application configuration.
+1. **Home**: quick access to importing material, searching and recently opened courses or information.
+2. **Courses**: browse courses and their associated material and knowledge.
+3. **Processing**: inspect ongoing work and resolve problems.
+4. **Settings**: configure storage, AI providers and automation.
 
-Do not add separate navigation sections for statistics, notifications, reports, AI tools or other speculative features. If a capability belongs naturally inside an existing section, keep it there.
+Search should be available globally rather than hidden inside a separate section. Import should also be possible from anywhere, ideally through a consistent action and drag and drop.
 
-## 1. Today
+Do not add a planner, calendar, daily agenda, productivity dashboard, statistics section or separate notifications centre.
 
-This is the landing page. It should be useful at a glance and should not require scrolling in normal circumstances.
+## 1. Home
 
-### Layout
+Home should be a practical starting point, not a dashboard full of metrics.
 
-The page is organised into three compact areas:
+It should contain:
 
-**Next activities**
+**Global search**
 
-Show the next lectures, tutorials and planned study sessions in chronological order. Each entry needs only the time, course, activity type and relevant location or note if one exists. The user should be able to open the corresponding course or session.
+A prominent search field where the user can enter a topic, phrase, formula or keyword, such as GROUP BY. Search should cover course knowledge and indexed source material.
 
-**Needs attention**
+**Quick import**
 
-Show only actionable issues, for example:
-- Expected tutorial material has not arrived and the processing deadline is approaching.
-- A file could not be extracted.
-- A knowledge update is waiting for review.
-- A processing job failed.
+A clear drop area or import action. The user can drag files directly into the window. The application then asks for the information it cannot reliably determine, such as course, material type or teaching week.
 
-If there is nothing requiring attention, show a simple positive empty state. Do not fill the space with generic tips or artificial alerts.
+**Courses**
 
-**Recent activity**
+A compact list of courses for direct navigation. This is a shortcut, not a statistics overview.
 
-Show a short list of meaningful recent events, such as files added, processing completed or knowledge pages updated. This is for answering “what happened while I was away?”, not for displaying a detailed event log.
+**Recently opened**
 
-The page should not show decorative charts, token counters, productivity scores or large collections of statistics. Costs and technical details belong in Processing or Settings unless immediate action is required.
+A short list of recently opened courses, notes or source materials. Its purpose is to make it easy to continue previous work. It should not become a detailed activity feed.
 
-## 2. Courses
+The most important actions on Home should be immediately visible. Avoid charts, upcoming lecture lists, productivity scores, token counts and decorative content.
 
-The course overview should be a straightforward list of the user's courses for the current semester.
+## 2. Importing material
 
-Each course entry should show:
-- Course name.
-- Next scheduled activity.
-- Number of materials awaiting processing, if greater than zero.
-- A clear indication if something important is missing or needs attention.
+Import must be one of the fastest and simplest workflows in the application.
 
-Selecting a course opens its detail page. That page contains:
+### Basic workflow
 
-**Overview**: course name, semester and relevant course information.
+1. The user drags one or more files into the application, or uses the import action.
+2. The application inspects the files and attempts to identify their type.
+3. The user assigns the material to a course.
+4. The user identifies or confirms the material type, for example lecture slides, lecture recording, homework sheet, tutorial material or personal solution.
+5. The user selects a teaching week or date when this is useful.
+6. The application confirms the import and starts the appropriate background processing.
 
-**Schedule**: lectures, tutorials, study sessions, deadlines and exams in one chronological view. The user can add or edit entries without navigating to a separate calendar application.
+The application may suggest course, type and week based on filename, folder, file contents and previous imports. Suggestions must be easy to confirm or correct. Do not silently make uncertain assignments.
 
-**Materials**: the files associated with this course, grouped by teaching week.
+When several files are imported together, the user should be able to assign shared information to the whole group and change individual files only when necessary.
 
-**Processing preferences**: only settings that genuinely need to vary by course, such as expected material types or processing preferences.
+Do not force the user through a long wizard. Ask only for information that is missing and genuinely needed. Reasonable defaults and remembered choices should reduce repeated input.
 
-Avoid a complex course dashboard with multiple charts and redundant summaries. The course page should make it easy to understand what has happened in the course and what is coming next.
+### After import
 
-## 3. Materials
+The user should receive a clear confirmation that the files were added. Processing can continue in the background. The user does not need to remain on an import screen or watch every extraction step.
 
-This section is the place to find and manage all imported source files.
+If a file fails, explain which file failed and why, and provide a direct retry or inspection action.
 
-### Default view
+## 3. Courses
 
-Show materials grouped by course, then by teaching week. Provide a simple search field and a small number of useful filters, such as course and processing status.
+Courses are the main way to browse and navigate the knowledge collection.
 
-Each file row should show:
-- File name.
-- Course and week.
-- Material type, when known.
-- Processing status.
-- Date added.
+The course overview should be a simple list of courses, with a search or filter if the list becomes large. Avoid showing irrelevant scheduling information or performance statistics.
 
-Selecting a file opens its details, including the original file, extracted content when available, processing history and any detected issue.
+Opening a course should provide direct access to:
 
-Adding files should be straightforward. The user selects a course and week, then chooses files or drops them into the application. Folder monitoring can also add files automatically.
+- **Knowledge**: the consolidated topic pages, normally opened in Obsidian.
+- **Materials**: original lecture slides, recordings, homework sheets, tutorial files and personal solutions.
+- **Presentations**: generated interactive learning presentations.
+- **Course search**: search restricted to this course.
 
-The original file must remain accessible and unchanged. The application should make it clear whether a file is merely imported, extracted or fully processed.
+The exact arrangement can be implemented as tabs or a simple course navigation area. Do not create additional subsections unless they solve a real navigation problem.
 
-Do not create a separate screen for every file type. PDFs, slides, recordings and other materials should follow the same basic interaction pattern, with type specific details shown only when useful.
+Materials should be organised in a way that reflects how the course is taught, usually by teaching week and material type. The user must also be able to search across all weeks.
 
-## 4. Processing
+Selecting an original source should open it in an appropriate viewer or external application. Where possible, open it at the relevant page or timestamp rather than merely opening the file at the beginning.
 
-This section explains what the system is currently doing and allows the user to intervene.
+Selecting a knowledge topic should open the corresponding Obsidian note. Selecting a presentation should open it in the browser.
 
-### Default view
+## 4. Search and information navigation
 
-Show processing jobs in a simple list, grouped into:
-- Running.
-- Waiting.
-- Completed recently.
-- Failed.
+Search is one of the application's core features. It must do more than find filenames.
 
-A job should show its course, the material or topic it concerns, its current stage and a useful status. Progress should be shown only when it can be estimated meaningfully. Do not use fake percentage progress.
+For a query such as GROUP BY, results may include:
 
-Selecting a job opens its details, including the input materials, processing stages, result, errors and cost information where available.
+- A passage in a lecture slide PDF.
+- A timestamped explanation in a lecture recording.
+- A section in an Obsidian topic page.
+- A relevant homework exercise.
+- A generated presentation explaining the concept.
 
-The user can:
-- Pause or resume processing where technically possible.
-- Retry a failed job.
-- Prioritise a job.
-- Start processing manually.
-- Open the resulting knowledge page.
+### Search results
 
-The interface should distinguish between a job waiting because the schedule says to wait and a job that is stuck or failed. These are different situations and must not look like the same error.
+Each result should show:
 
-Detailed model configuration and spending limits belong in Settings. The Processing page should show costs when they help the user understand a job or control spending, not turn into an analytics dashboard.
+- The course and source name.
+- The type of result, such as slide, recording, knowledge note or exercise.
+- A short relevant excerpt or context.
+- Its exact location, such as PDF page, slide number, recording timestamp or note heading.
+- A direct action to open it.
 
-## 5. Settings
+Results should be grouped or clearly labelled by source type so the user can distinguish original course material from consolidated notes and generated learning content.
 
-Settings should contain only configuration that is not part of normal daily use.
+Relevance should matter more than simply matching a word. Search should eventually support related terminology and semantic matches, while retaining ordinary keyword search for exact expressions such as GROUP BY.
 
-Group settings into a few clear categories:
-- **AI providers**: provider connections, model selection and API credentials.
-- **Budget**: spending limits and cost warnings.
-- **Storage**: folders for originals, extracted data and the knowledge base.
-- **Automation**: folder monitoring, automatic startup and processing behaviour.
-- **General**: basic application preferences.
+### Opening results
 
-Sensitive credentials must be stored securely and never committed to the repository.
+The application should navigate as close as possible to the actual information:
 
-Use sensible defaults. The user should not need to configure every technical detail before the application becomes useful.
+- PDF: open the original document at the matching page.
+- Recording: open or play from the matching timestamp.
+- Obsidian: open the relevant note, ideally at the matching heading or passage.
+- Presentation: open the relevant presentation or slide.
+- Exercise: open the original sheet at the relevant exercise.
 
-## Navigation and interaction principles
+If precise navigation is not supported by the target application, open the closest available location and display the source reference clearly.
 
-- Keep navigation consistent. The same action should work the same way throughout the application.
-- Prefer direct actions and clear labels over icon only buttons.
-- Use familiar patterns such as lists, search fields, tabs within a detail page and confirmation only for destructive actions.
-- Do not hide important information behind multiple layers of menus.
-- Keep common actions close to the content they affect. For example, adding a file belongs in Materials and editing a study session belongs in the course schedule.
-- Preserve the user's place when returning from a detail page.
-- Show useful empty states. An empty list should explain what belongs there and provide the relevant next action.
-- Avoid unnecessary animations, popups, onboarding tours and confirmation dialogs.
-- Make routine actions possible with as few steps as reasonably possible.
+Search must preserve provenance. A generated explanation should not appear to be an original lecturer statement. The result should make clear whether information comes from a source file, a consolidated knowledge note or generated material.
 
-## Visual style
+## 5. Processing
 
-The visual design should be restrained and functional.
+Processing is a supporting section, not the main purpose of the application.
 
-- Clear typography and readable spacing.
-- A neutral background with one restrained accent colour for primary actions and important highlights.
-- Consistent status colours used only when they communicate meaning, such as success, warning or failure.
-- Compact lists that display the information needed to make a decision without feeling crowded.
-- Clear visual hierarchy between page titles, section labels and individual items.
-- Icons may support recognition, but must not replace clear text labels where meaning could be ambiguous.
+It exists so the user can answer:
+- Is my new material being processed?
+- Has processing completed?
+- Did something fail?
+- Does anything require my intervention?
 
-Avoid gradients, decorative illustrations, excessive cards, oversized headings, unnecessary borders and colourful status badges on every item. The application should look like a reliable productivity tool, not an AI showcase.
+Show a compact list of running, waiting and failed jobs. Completed jobs may be available through recent history, but should not dominate the screen.
 
-## Behaviour and performance
+For each job, show the relevant course and material, current stage and meaningful status. Provide direct actions to inspect details, retry a failure or open the resulting knowledge.
 
-The interface must remain responsive while background processing is running. Long tasks must never freeze the window.
+The application must distinguish intentional waiting from errors. For example, a synthesis job waiting for additional tutorial material is not a failed job.
 
-- Load lists and details quickly.
-- Update job status in the background without requiring manual refresh.
-- Do not reload the entire application when one job changes.
-- Keep expensive processing separate from interface operations.
-- Clearly communicate when an action has started, completed or failed.
-- Never imply that a task succeeded before its result is confirmed.
+Do not turn this section into an analytics dashboard. Detailed technical logs and model usage can be available inside a job's details when needed.
+
+## 6. Settings
+
+Settings contain configuration that should rarely need to be changed:
+
+- AI providers, models and credentials.
+- Budget limits and cost warnings.
+- Storage locations for original files, extracted data and the knowledge base.
+- Optional folder monitoring and automatic startup.
+- Basic application preferences.
+
+Use sensible defaults. Do not expose technical configuration during normal importing or searching.
+
+## Interaction and visual principles
+
+- The application should open quickly and restore the last useful context where appropriate.
+- Search and import should be accessible from anywhere.
+- Common workflows should require as few steps as reasonably possible.
+- Use clear text labels. Do not make the user guess what an icon means.
+- Keep lists compact and scannable.
+- Avoid excessive cards, nested menus, decorative graphics, charts and animations.
+- Do not use popups or confirmation dialogs for routine non-destructive actions.
+- Preserve the user's place when navigating back from a source or course.
+- The interface must remain responsive while processing runs in the background.
+- Make failures visible and actionable, without generating unnecessary notifications.
+
+The visual style should be restrained, readable and functional. The application should feel like a fast desktop search and file management tool, not a calendar, project management suite or AI demonstration.
 
 ## Scope discipline
 
-The first version should implement only the five main sections described above, with the essential workflows for courses, schedules, file intake and processing.
+The first useful version should focus on these workflows:
 
-A feature should be added only when there is a specific user problem it solves. Before adding it, define:
-1. What problem does this solve?
-2. Who needs it and in which situation?
-3. Why does it belong in the application?
-4. Can the same result be achieved with an existing screen or simpler interaction?
+1. Import a file, assign it to a course and material type, and start processing.
+2. Browse a course and open its original materials, Obsidian knowledge and presentations.
+3. Search for a concept and jump to the exact relevant source location.
+4. Inspect processing status and resolve failures.
+5. Configure the application.
 
-If the benefit is unclear, leave it out. The application should grow in capability without growing in visual or operational complexity.
+Do not add a feature simply because it is technically possible. Before adding anything, identify the concrete user problem it solves and why an existing screen or simpler interaction cannot solve it.
+
+The application should remain small and focused even as the underlying knowledge system becomes more capable.
