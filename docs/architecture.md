@@ -107,7 +107,7 @@ Archive operations must also be resumable and safe to retry. An interrupted or f
 
 ## Open decisions
 
-The exact integrations with Obsidian and existing file viewers, source acquisition methods, data schemas, archive formats, presentation export format and deployment details will be decided during implementation.
+The exact integrations with Obsidian and existing file viewers, source acquisition methods, physical database schema, archive formats, presentation export format and deployment details will be decided during implementation. The logical data model and ownership rules are defined below.
 
 
 ## Continuous, incremental knowledge updates
@@ -119,3 +119,34 @@ A passing mention of a concept is recorded in its original context and associate
 Later lectures, tutorials, exercises and personal solutions are matched to existing topics. Relevant new details are added to the existing pages automatically, avoiding duplicate pages and repeated explanations. Every addition retains its precise source provenance.
 
 The system maintains a change history and supports rollback. User authored passages are protected from automatic overwriting. Safe parts of a task should continue even if another part is uncertain. Only exceptional high impact cases, such as destructive changes, ambiguous topic merges or changes that would overwrite user authored content, should interrupt automation. Minor ambiguities and ordinary source disagreements should be recorded with uncertainty rather than sent to the user for approval.
+
+
+## Logical data model
+
+The application should use a small set of stable, linked entities. SQLite is the authoritative index for identifiers, metadata, relationships, processing state and change history. Markdown files and archived files remain independently accessible content, not opaque blobs embedded in the database.
+
+The core entities are:
+
+- **Semester:** an organisational period containing courses.
+- **Course:** an independent academic context within a semester.
+- **Source:** an original or acquired resource, such as a PDF, recording, presentation, paper, website or video. A source has one stable identifier and may be associated with more than one course.
+- **Source segment:** a precisely located part of a source, such as a page, slide, timestamp, heading or exercise. Segments retain their source identifier and location metadata.
+- **Topic:** a concept record that belongs to exactly one course. It may begin as a lightweight record when a concept is merely mentioned, before a full knowledge page is justified.
+- **Knowledge page:** the canonical Markdown explanation for a topic, stored in the Obsidian vault. Each established topic has its own page. User authored content and AI maintained content must remain distinguishable and protected.
+- **Exercise:** an imported or generated question, with its solution, explanation, provenance, topic links and origin clearly identified.
+- **Presentation:** a generated learning resource that can draw on multiple topics and exercises and can be exported independently.
+- **Processing job:** a resumable task such as extraction, transcription, research, topic matching, knowledge maintenance or presentation generation.
+- **Change record:** an auditable record of a modification, including the affected entity, time, reason, supporting sources, processing or model version and rollback information.
+- **Topic relationship:** an explicit link between two topic identifiers, optionally with a reason and confidence. This includes cross course connections.
+
+### Ownership and relationship rules
+
+- A topic belongs to exactly one course. Its explanation, examples, exercises, source references and personal notes remain specific to that course.
+- A source may be associated with multiple courses. Store and archive the source once, then create separate course associations. Do not duplicate the original file merely because it is relevant to another course.
+- A source segment may be linked to multiple topics, including topics in different courses. Each link records its own context and relevance.
+- A course may contain many topics, sources, exercises and presentations. A presentation may reference multiple topics, and an exercise may test multiple topics where appropriate.
+- Cross course topic relationships are references only. They never merge topic pages, copy knowledge between courses or synchronise user edits.
+- All durable relationships use stable identifiers, not titles or filesystem paths. Renaming or moving a page or source must not invalidate its relationships.
+- Source provenance remains attached to each sourced addition or claim wherever practical. The source catalogue resolves stable source identifiers to their current local or archived location.
+
+This is a logical model, not a commitment to a particular set of SQL tables. The physical schema should be designed during implementation while preserving these ownership and integrity rules.
