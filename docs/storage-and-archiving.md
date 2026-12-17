@@ -155,3 +155,26 @@ A source has one stable identifier regardless of how many courses use it or wher
 A source segment inherits the identity of its parent source and adds a precise location, such as a page, slide, timestamp, heading or exercise identifier. The same segment may be referenced by multiple topics, including topics in different courses. These are explicit relationships, not copied source content.
 
 Topics remain course specific. Each topic belongs to exactly one course and retains its own knowledge page, explanations, exercises and personal notes. Cross course connections link independent topic identifiers without merging their content. All source and topic references must use stable identifiers rather than filesystem paths or display names, so moving or renaming files does not break the catalogue.
+
+
+## Source versions and replacement detection
+
+A source has one stable identity across successive versions. When a newly imported file appears to be an updated copy of an existing source, the application should automatically associate it with that source and create a new immutable version rather than registering an unrelated duplicate.
+
+Replacement detection should combine signals such as filename, course association, title, document metadata, page or slide count and content similarity. A matching filename alone is not sufficient. The system should favour a likely version match, while allowing the user to correct a mistaken association. A genuinely different document remains a separate source even if its filename is identical.
+
+Each version retains its own file, hash, import time and extraction results. The catalogue identifies the current version while preserving access to earlier versions. Existing knowledge and citations must retain the exact version and page or slide from which they were derived. Updating a source must not silently rewrite historical provenance.
+
+A source can therefore have one stable source identifier and multiple immutable file versions. Course associations belong to the source identity and are inherited by its versions unless explicitly changed.
+
+## Updating knowledge from revised documents
+
+A new version must be compared with the previous version at page or slide level. The comparison should identify unchanged, modified, added, deleted and moved pages, even when page numbers shift because material was inserted or removed. Page matching must therefore use content and visual similarity as well as page position.
+
+Only changed or newly added content should normally require extraction, indexing and knowledge synthesis. Unchanged pages should reuse their existing extraction and topic associations. Deletions and moved pages must update the current version's structure and references without erasing historical version data.
+
+The system should trace changed pages to the source segments, topics, knowledge page passages and presentations that depend on them. It should update only affected AI maintained content and relevant learning resources. User authored passages remain protected. When a change removes or contradicts earlier information, preserve the historical source and record the reason for the current knowledge update.
+
+The version comparison result and resulting updates must be recorded in the change history, including old and new version identifiers, affected page mappings, affected topics, processing methods and any uncertainty. The user should be able to inspect the differences and roll back knowledge changes without losing either source version.
+
+A new version should never trigger a full reprocessing of a large document by default. Full reprocessing remains available when extraction methods change, comparison quality is inadequate or the user explicitly requests it.
