@@ -113,7 +113,7 @@ Both external drives and cloud storage should be supported as archive destinatio
 - Large uploads should be resumable and verified.
 - A cloud sync folder should not be treated as a reliable live database location.
 
-Keep the active SQLite database on local storage. Do not place the live database inside a OneDrive synchronised directory, because concurrent synchronisation can create conflicts. Archive packages and ordinary files are more suitable for synchronisation.
+Keep the active graph database, operational databases and indexes on local storage. Do not place a live database inside a OneDrive synchronised directory, because concurrent synchronisation can create conflicts and corruption. Use an application-managed, quiesced backup for synchronised storage. Archive packages, Markdown exports and ordinary files are more suitable for synchronisation.
 
 A single external hard drive should not be treated as a complete backup strategy. The user may choose to maintain a second copy, for example in OneDrive or on another drive.
 
@@ -125,6 +125,7 @@ A single external hard drive should not be treated as a complete backup strategy
 | Consolidated Obsidian pages | Keep locally |
 | Generated exercises and solutions | Keep locally |
 | Source identifiers and metadata | Keep locally |
+| Graph database and graph export | Keep locally and include in backups |
 | Compact search index and useful excerpts | Keep locally |
 | Original recordings and videos | Archive, then remove locally |
 | Original PDFs and documents | Archive, then remove locally |
@@ -143,7 +144,7 @@ The cleanup policy should be explicit and configurable. It must not delete user 
 - Archive operations must be verifiable, resumable and safe to retry.
 - Local deletion must happen only after successful archive verification and user confirmation.
 - Individual sources and complete semesters must be restorable.
-- The active database must remain local.
+- The active graph database must remain local and must have verified backup and portable export procedures.
 - The system must distinguish original sources, compact permanent knowledge and disposable intermediate data.
 - Archive formats and manifests should be documented and stable enough to support future migration.
 

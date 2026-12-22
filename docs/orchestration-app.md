@@ -17,12 +17,12 @@ Use one compact desktop window with:
 
 - A narrow navigation sidebar.
 - A main content area.
-- Global search, accessible from anywhere.
+- Global search entry point, accessible from anywhere.
 - A consistent import action, available from anywhere.
 
 Main navigation:
 
-1. **Home:** quick import, global search and recently opened information.
+1. **Home:** quick import, search and recently opened information.
 2. **Courses:** browse course materials, knowledge and presentations.
 3. **Processing:** inspect ongoing work and resolve problems.
 4. **Settings:** configure storage, integrations, AI providers and automation.
@@ -35,7 +35,7 @@ Home is a practical starting point, not a metrics dashboard.
 
 It should contain:
 
-- Global search across knowledge and indexed source material.
+- Search entry across knowledge and indexed source material, with the current scope shown clearly.
 - A clear file drop area or import action.
 - A compact list of courses.
 - Recently opened courses, notes and source materials.
@@ -115,13 +115,14 @@ Search is a core feature, not just filename lookup. The initial search implement
 
 ### Search scope and matching
 
-- Search is restricted to the currently selected course. Switching courses changes the search scope accordingly.
-- Do not include results from other courses in ordinary search.
+- Search begins in the currently selected course. Switching courses changes the default scope.
+- The global search entry point may search all courses only when the user explicitly selects that scope; ordinary results do not silently include other courses.
+- Graph relationships can suggest related topics in other courses, but those suggestions are presented separately from ordinary in-scope results.
 - Search covers indexed Obsidian knowledge pages, interactive presentations, lecture slides, recordings and transcripts, homework, solutions, tutorial material and external research.
 - All material types are included by default. The user can filter results by material type.
 - Support both exact keyword matching and flexible matching for word forms, pluralisation, normalised text and minor spelling mistakes. Exact matches receive higher relevance.
 - Rank primarily by relevance, using recency as a secondary factor when results are otherwise similarly relevant.
-- Search runs locally and does not require an AI model or cloud request.
+- Search runs locally and does not require an AI model or cloud request. Full-text matching uses a derived local index, while provenance and relationship navigation use bounded graph queries.
 
 ### Result layout
 
@@ -180,17 +181,17 @@ The application should feel like a fast desktop search and file management tool,
 
 ## Initial implementation scope
 
-Prioritise:
+The implementation is milestone based rather than treating every long-term capability as equally urgent. Prioritise:
 
-1. Import files, assign course and type, and process them.
-2. Browse courses and open original materials, Obsidian knowledge and presentations using existing applications.
-3. Search concepts and navigate to exact source locations.
-4. Research and acquire external sources through the normal material pipeline.
-5. Automatically maintain knowledge pages and provide a change history with rare exception handling.
-6. Generate rich interactive presentations and practice exercises.
-7. Inspect processing and configure the application.
+1. Select and prove the embedded graph engine, schema, backup and Obsidian synchronisation approach.
+2. Import digital PDFs, assign course and type, extract page-level text, and open exact locations.
+3. Create source, segment and topic graph nodes, local full-text search, and a basic graph-inspection view.
+4. Produce and reconcile Obsidian topic pages with stable statement identifiers.
+5. Add resumable jobs, retries, graph consistency checks, backup and restore.
+6. Expand to revised-source propagation, recording transcription and OCR only after the PDF vertical slice is reliable.
+7. Add knowledge synthesis, research, presentations and exercises as separate gated milestones.
 
-The application itself should remain small and focused while the underlying knowledge system becomes capable.
+The application itself should remain small and focused while the underlying knowledge system becomes capable. See [Implementation Plan](implementation-plan.md) for acceptance gates.
 
 
 ### AI provider and spending settings

@@ -4,11 +4,13 @@
 
 Prepare useful, up to date learning material before each planned study session while avoiding unnecessary repeated processing and API costs.
 
-Scheduling must consider both when material becomes available and when the user intends to study.
+Scheduling may consider both when material becomes available and when the user intends to study. It is an internal processing policy, not a planner feature. No timetable, daily agenda, deadline dashboard or study-session management interface is required.
+
+Study dates and material arrival estimates are optional hints. A user may leave them unconfigured, in which case immediate intake and on-demand processing remain fully functional. Scheduling must never be required to import, search or review material.
 
 ## Course configuration
 
-Each course should define:
+Each course may define:
 
 - Lecture and tutorial timetable
 - Expected weekly material types

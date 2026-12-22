@@ -4,7 +4,7 @@
 
 The knowledge base is the central collection of consolidated course knowledge. It should provide one coherent explanation of each topic, even when that topic appears in several lectures, tutorials or documents.
 
-The primary format should be Markdown so the content remains portable and can be edited in Obsidian.
+Structured knowledge is stored in the local property graph, while the primary human-facing format is Markdown so the content remains portable and can be edited in Obsidian. The Markdown representation is a projection backed by stable statement and block identifiers; Obsidian is not asked to implement graph storage.
 
 ## Topic pages
 
@@ -119,6 +119,8 @@ The source catalogue preserves material in the structure in which it was origina
 
 A separate topic index connects relevant source sections to canonical topic pages. It supports topic focused navigation, retrieval and consolidation without changing the underlying source structure.
 
+The topic index is implemented in the property graph. Nodes represent topics, knowledge statements and source segments; typed edges represent support, membership, derivation, contradiction, prerequisite and related-topic relationships. The graph stores relationship semantics that ordinary Markdown links cannot express reliably.
+
 A source section can relate to more than one topic, and a topic can draw on many source sections. Each relationship should use stable identifiers and retain the precise source location. It may also record why the section is relevant and how confident the classification is.
 
 When new material arrives, the system should identify candidate topic relationships using course metadata, headings, full text search and local similarity methods. AI should be used selectively for ambiguous or high value classification decisions. Accepted relationships should be stored and reused rather than rediscovered on every query.
@@ -126,6 +128,8 @@ When new material arrives, the system should identify candidate topic relationsh
 The topic index is not a second copy of the source content. It is a set of references and metadata connecting source sections to topics. Canonical topic pages remain separately maintained explanations that synthesise referenced sources through automatic maintenance, with change history and protection for user edits.
 
 This source first, topic indexed design preserves traceability while making topic based retrieval efficient. It also allows extraction methods and topic pages to change independently.
+
+The application keeps the graph and Markdown projection synchronised using stable identifiers and a durable mutation journal. If an external Obsidian edit cannot be matched to a known statement, it is preserved as user-authored content and flagged for reconciliation rather than discarded. A graph rebuild must regenerate machine-created Markdown without overwriting protected user-authored passages.
 
 
 ## Incremental knowledge building

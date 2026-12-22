@@ -8,7 +8,7 @@ It consists of five cooperating parts:
 
 1. **Desktop application:** manages courses, imports, processing jobs, storage and configuration.
 2. **Processing backend:** extracts content, identifies relevant topics and coordinates AI tasks.
-3. **Knowledge base:** stores consolidated topic explanations and source references, primarily as Obsidian compatible Markdown.
+3. **Knowledge base:** stores structured knowledge, entities, statements, provenance and relationships in a local property graph, with an Obsidian-compatible Markdown projection for reading and authoring.
 4. **Learning interfaces:** existing applications for source files and Obsidian, plus a browser for interactive presentations.
 5. **Content enrichment:** external research, supplementary sources, interactive learning components and generated practice exercises.
 
@@ -43,7 +43,7 @@ Automatic topic matching and knowledge maintenance
 Change history, validation and exception handling
       |
       v
-Knowledge base and affected presentation updates
+Graph updates and Markdown projection
       |
       v
 Obsidian, existing source applications and browser slides
@@ -77,7 +77,15 @@ Storage is organised around the lifecycle of a semester, with a deliberate separ
 
 The permanent knowledge library must remain usable without any semester archive connected. Presentations must contain the explanations, diagrams, exercises and interactive assets needed to work independently. Source links are supplementary. If an original source is archived offline, the application should explain that it must be restored or the archive connected to open it.
 
-SQLite stores application metadata, source records, relationships, job state and cost records. This includes stable topic identifiers and explicit relationships between topics, including optional links across courses. Course content remains independent: cross course relationships connect topic pages but do not merge their content or make one course dependent on another. Course search is restricted to the currently selected course. Cross course topic relationships remain navigable references, but ordinary search does not return results from other courses. Search is local and conventional in the initial implementation, without AI powered or conversational answers. The live database should remain on local storage rather than inside a synchronised OneDrive folder. Markdown knowledge pages remain portable and editable in Obsidian. Original sources and bulky data are kept separate from permanent learning resources.
+An embedded property graph database is the authoritative store for structured knowledge and its relationships. It runs in-process as part of the desktop application: the user must not install or operate a separate graph server. It stores stable topic identifiers, courses, source records and versions, source segments, knowledge statements, exercises, presentations, provenance, processing dependencies and change lineage.
+
+Markdown files are the human-facing projection of topic prose and remain editable in Obsidian. Generated and imported statements are mirrored into the graph with stable block identifiers so a statement can be traced independently of headings or filenames. User edits are ingested back into the graph without discarding manual ownership. The application must provide a recovery path to rebuild graph relationships from durable Markdown markers and an export to portable graph interchange data.
+
+The graph and Markdown must not be treated as independently editable truth without reconciliation. A file watcher and an explicit resynchronisation command detect external changes. All writes use a durable mutation journal: persist the intended graph transaction, apply it, update the Markdown projection, and mark the mutation complete. On restart, incomplete mutations are validated and resumed or rolled back rather than silently duplicated.
+
+An optional local full-text index accelerates keyword search. It is derived data and is rebuildable from the graph, extracted source text and Markdown projections. A separate relational store may hold implementation concerns such as queued jobs and cost aggregates only if the selected graph engine cannot handle them cleanly. Durable source and knowledge relationships must not be split into an unrelated relational model.
+
+Course content remains independent: cross-course relationships connect topic nodes but do not merge their content or make one course dependent on another. Ordinary search starts in the currently selected course and can be explicitly expanded to related courses. All search is local in the initial implementation and does not require an AI model. Live databases and writable indexes must remain on local storage, not inside a synchronised OneDrive folder. Original sources and bulky data remain outside the graph.
 
 Every source receives a stable identifier. References must resolve through the source catalogue rather than depending on hard coded absolute file paths. Moving a source into an archive must not break its references in notes or presentations.
 
@@ -105,9 +113,11 @@ Processing should be resumable. Each stage records its status and errors so a fa
 
 Archive operations must also be resumable and safe to retry. An interrupted or failed copy must never cause the only remaining copy of a source to be deleted.
 
-## Open decisions
+## Technology decisions
 
-The exact integrations with Obsidian and existing file viewers, source acquisition methods, physical database schema, archive formats, presentation export format and deployment details will be decided during implementation. The logical data model and ownership rules are defined below.
+The desktop framework, graph store, job mechanism, search index, Obsidian synchronisation and presentation format are recorded in [Architecture Decisions](plans/decisions.md). The graph store is a property graph held in SQLite node and edge tables. Any replacement must be embeddable on Windows without a user-managed service, support ACID transactions, bounded graph queries, schema constraints or equivalent integrity checks, consistent backups, and an export format independent of the engine.
+
+The graph store is intentionally separate from the logical model. The implementation must access it through a repository interface so engine-specific query syntax does not spread through application and pipeline modules. Migration and integrity tooling are required from the first schema version.
 
 
 ## Continuous, incremental knowledge updates
@@ -123,7 +133,7 @@ The system maintains a change history and supports rollback. User authored passa
 
 ## Logical data model
 
-The application should use a small set of stable, linked entities. SQLite is the authoritative index for identifiers, metadata, relationships, processing state and change history. Markdown files and archived files remain independently accessible content, not opaque blobs embedded in the database.
+The application should use a small set of stable, linked property graph entities. The graph is authoritative for identifiers, structured knowledge, relationships, provenance, source versions, processing dependencies and change lineage. Markdown files remain the portable human-authored prose projection; original files remain unchanged.
 
 The core entities are:
 
@@ -132,12 +142,13 @@ The core entities are:
 - **Source:** an original or acquired resource, such as a PDF, recording, presentation, paper, website or video. A source has one stable identifier and may be associated with more than one course.
 - **Source segment:** a precisely located part of a source, such as a page, slide, timestamp, heading or exercise. Segments retain their source identifier and location metadata.
 - **Topic:** a concept record that belongs to exactly one course. It may begin as a lightweight record when a concept is merely mentioned, before a full knowledge page is justified.
-- **Knowledge page:** the canonical Markdown explanation for a topic, stored in the Obsidian vault. Each established topic has its own page. User authored content and AI maintained content must remain distinguishable and protected.
+- **Knowledge statement:** a traceable explanation, definition, fact, formula, example, correction or uncertainty. It records content, origin, confidence where applicable, and its stable block identifier in Markdown.
+- **Knowledge page:** the canonical human-facing Markdown projection for a topic, stored in the Obsidian vault. Its structured identity and traceable statements are represented in the graph. User-authored content and AI-maintained content remain distinguishable and protected.
 - **Exercise:** an imported or generated question, with its solution, explanation, provenance, topic links and origin clearly identified.
 - **Presentation:** a generated learning resource that can draw on multiple topics and exercises and can be exported independently.
 - **Processing job:** a resumable task such as extraction, transcription, research, topic matching, knowledge maintenance or presentation generation.
 - **Change record:** an auditable record of a modification, including the affected entity, time, reason, supporting sources, processing or model version and rollback information.
-- **Topic relationship:** an explicit link between two topic identifiers, optionally with a reason and confidence. This includes cross course connections.
+- **Topic relationship:** a typed edge between topics, such as `PREREQUISITE_OF`, `RELATED_TO`, `CONTRADICTS` or `REFINES`, with a reason, source and confidence where applicable. Relationship types must not collapse all connections into an undifferentiated link.
 
 ### Ownership and relationship rules
 
@@ -148,8 +159,25 @@ The core entities are:
 - Cross course topic relationships are references only. They never merge topic pages, copy knowledge between courses or synchronise user edits.
 - All durable relationships use stable identifiers, not titles or filesystem paths. Renaming or moving a page or source must not invalidate its relationships.
 - Source provenance remains attached to each sourced addition or claim wherever practical. The source catalogue resolves stable source identifiers to their current local or archived location.
+- Every knowledge statement points to one or more supporting source segments or is explicitly marked `derived`, `user-authored` or `unverified`.
+- Edges carry creation time, origin, revision and, where applicable, confidence. A new claim does not silently replace contradictory evidence.
+- Graph constraints must reject dangling nodes, duplicate stable identifiers, invalid course ownership and a knowledge statement without a recognised origin.
 
-This is a logical model, not a commitment to a particular set of SQL tables. The physical schema should be designed during implementation while preserving these ownership and integrity rules.
+The physical property graph schema must be versioned and migration tested before it is used by the application. The logical model is the minimum contract; implementation may add technical nodes and edges without changing these ownership and integrity rules.
+
+## Graph-specific quality and recovery
+
+The graph query layer must:
+
+- Bound traversal depth and result count for interactive requests.
+- Use indexes on stable identifiers and commonly traversed labels.
+- Keep ordinary course queries scoped to one course unless the user expands scope.
+- Separate graph expansion from ranked full-text matching.
+- Provide consistency checks for orphaned nodes, broken provenance, duplicate identity records and missing Markdown mirrors.
+- Produce a versioned portable export containing nodes, edges, properties and stable identifiers.
+- Restore from a verified backup into an empty store, followed by integrity and Markdown reconciliation checks.
+
+The graph is not a backup of original source files, and the Markdown vault is not a backup of the graph. Both are included in the permanent-library backup policy.
 
 
 ## AI services and cost controls
@@ -169,4 +197,6 @@ Knowledge maintenance must stay within the scope established by university cours
 Routine knowledge maintenance must not automatically expand into adjacent theory, advanced variants, unrelated applications or separate prerequisite topic pages. Broader exploration belongs to the separately triggered research and enrichment workflow, not ordinary course synthesis.
 
 Conflicting source statements must be preserved with precise provenance and flagged for the user's manual resolution. The system must not silently decide which source is correct. The exception is an unambiguous explicit correction by the lecturer. In that case, the system may automatically update AI maintained knowledge to reflect the correction, while retaining the original statement, the correcting source location and a reversible change record. A different explanation or an apparent disagreement without explicit corrective intent remains an unresolved contradiction and must be flagged.
+
+Implementation milestones, non-functional targets and release gates are defined in [Implementation Plan](implementation-plan.md).
 

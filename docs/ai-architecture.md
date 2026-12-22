@@ -19,7 +19,7 @@ The provider integration layer should be extensible. Initial provider targets ar
 
 Additional providers and compatible self hosted endpoints may be added later. Provider support must be implemented through adapters behind a common internal interface. The rest of KnowledgeBase should not depend on provider specific request formats.
 
-API keys and other credentials must be stored securely using the operating system's credential storage where available, such as Windows Credential Manager. Never store secrets in source code, the SQLite database as plain text, ordinary logs, Git repositories, exported presentations or browser code. Do not send credentials to a model. Provide actions to test, replace and revoke configured credentials, and clearly show which provider account will be charged.
+API keys and other credentials must be stored securely using the operating system's credential storage where available, such as Windows Credential Manager. Never store secrets in source code, the graph or operational databases as plain text, ordinary logs, Git repositories, exported presentations or browser code. Do not send credentials to a model. Provide actions to test, replace and revoke configured credentials, and clearly show which provider account will be charged.
 
 ## Automatic model routing
 

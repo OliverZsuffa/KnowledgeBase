@@ -25,8 +25,8 @@ Processing may be coordinated around material availability and study needs, but 
 
 ## Main parts
 
-- **Orchestration app:** fast file intake, course navigation, global search, processing status and configuration.
-- **Knowledge base:** connected topic pages stored in portable Markdown and opened in Obsidian.
+- **Orchestration app:** fast file intake, course navigation, an explicit course/all-course search entry point, processing status and configuration.
+- **Knowledge base:** a local graph database containing topics, statements, sources, provenance and relationships, with portable Markdown mirrors edited in Obsidian.
 - **Source archive:** original university files and acquired external resources, with metadata and precise references.
 - **Presentations:** comprehensive browser based slides with interactive models, visualisations and practice.
 - **Processing pipeline:** extraction, indexing, research, synthesis and generation.
@@ -38,7 +38,7 @@ Processing may be coordinated around material availability and study needs, but 
 - Preserve precise source references and provenance.
 - Clearly distinguish university material, external research and AI generated content.
 - Never silently overwrite personal edits.
-- Let the user inspect proposed additions and choose Keep or Discard.
+- Make routine low-risk updates automatically while preserving inspection history and user control over destructive or ambiguous changes.
 - Store knowledge in portable formats where practical.
 - Process locally when feasible and use cloud AI selectively.
 - Track API usage and enforce a configurable spending limit.
@@ -46,4 +46,6 @@ Processing may be coordinated around material availability and study needs, but 
 
 ## Initial scope
 
-Start with file intake, course navigation, source tracking, document extraction, Obsidian integration and global search. Add external research acquisition, automated synthesis and rich interactive presentations as core learning workflows.
+The first deliverable is a usable vertical slice: import a digital PDF, create its source graph, extract page-level text, open the original at the correct page, search it, and link it to an Obsidian topic note. Later milestones add graph-based synthesis, revised-source propagation, transcription, research, interactive presentations and exercises.
+
+See [Implementation Plan](docs/implementation-plan.md) for milestones, acceptance criteria, testing and release gates.
